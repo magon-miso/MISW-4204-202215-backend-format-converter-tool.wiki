@@ -8,11 +8,11 @@
 
 ### Modelo de componentes
 
+![modelo_componentes](https://user-images.githubusercontent.com/98893623/197419548-c644a853-04fa-4ce6-8cce-bb6affb6110a.png)
 
 
 ### Modelo de despliegue
 
 
+![modelo_despliegue](https://user-images.githubusercontent.com/98893623/197419626-18a69989-90d8-47d4-8ffd-5fd4590e0d0c.png)
 
-
-![modelo_despliegue](https://user-images.githubusercontent.com/98893623/197403569-fbfd9801-d51e-449b-ba3f-a1d1632c4913.png)
