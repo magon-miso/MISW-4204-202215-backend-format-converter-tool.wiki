@@ -1,12 +1,12 @@
 ### Objetivo(s)
 
-El objetivo principal del ejecicio es medir el rendimiento de la aplicación audio-converter a través de pruebas de capacidad, carga y estrés.
+El objetivo principal del ejercicio es medir el rendimiento de la aplicación audio-converter a través de pruebas de capacidad, carga y estrés.
 
 ### Objetivos específicos
 
 * Obtener a través de pruebas iterativas de rendimiento, el máximo de usuarios por minuto que puede soportar la aplicación, dado un tiempo de respuesta máximo de 1500ms por petición y una infraestructura compuesta por 2G de memoria y 1 CPU 
 
-* Definir mediante pruebas de estrés, cuantos archivos que puede ser procesada por la aplicación por minuto dado un tiempo de prosesamiento máximo de 10 minutos por archivo.
+* Definir mediante pruebas de estrés, cuántos archivos que puede ser procesada por la aplicación por minuto dado un tiempo de procesamiento máximo de 10 minutos por archivo.
 
 ### Descripción general
 
@@ -37,8 +37,16 @@ El despliegue de los componentes se hace usando contenedores de Docker, teniendo
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
 
 **Sistemas de terceros o externos requeridos**: Para el envío de los emails de notificación se usa el servidor de gmail.
+
 ### Herramientas para la prueba
 
+[JMeter](https://jmeter.apache.org/) se usa como herramienta principal para la ejecución de las pruebas. 
+
 ### Métricas
+
+Para el análisis de los resultados se tienen establecidas las siguientes métricas:
+
+* Cantidad de usuarios por minuto que puede soportar la aplicación manteniendo un tiempo de respuesta máximo de 1500ms
+* Cantidad de archivos que pueden ser procesados por la aplicación por minuto, sin exceder un tiempo de procesamiento de 10 minutos por archivo.
 
 ### Riesgos
