@@ -23,6 +23,14 @@ Específicamente vamos a probar la capacidad y desempeño de la aplicación en:
 
 ### Criterios de aceptación
 
+Características de la máquina
+
+| Característica    | Valor       | 
+|-------------------|-------------|
+| CPU               | 1.0         |
+| RAM               | 2G          |
+| Disk space        | 10G         |
+
 ### Datos de prueba
 
 Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset y alojadas en la máquina local para que los pueda acceder Jmeter de forma aleatoria y un usuario de pruebas con el que se generará el token.
