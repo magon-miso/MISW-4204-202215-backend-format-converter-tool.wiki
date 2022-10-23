@@ -11,13 +11,16 @@ El objetivo principal del ejecicio es medir el rendimiento de la aplicación aud
 ### Descripción general
 
 ### Tipos de pruebas a realizar
+* Pruebas de capacidad
+* Pruebas de carga
+* Pruebas de estrés
 
 ### Criterios de aceptación
 
 ### Datos de prueba
 
 ### Iteraciones
-
+Se realiza un total de ## iteraciones.
 ### Configuración del sistema
 
 ### Herramientas para la prueba
