@@ -2,7 +2,7 @@
 ---------
 #### Entrega 1 - Backend REST + Procesamiento Asíncrono
 * [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura1)
-* [Plan de pruebas](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Escenario-de-Pruebas)
+* [Plan de pruebas](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Plan-de-Pruebas)
 * [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad1)
 * [Documentación API](https://documenter.getpostman.com/view/24011777/2s84DoT41R)
 
