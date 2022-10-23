@@ -31,7 +31,7 @@ Las solicitudes relacionadas a tareas para conversión de archivos se persisten 
 Existe un componente _Monitor_ creado para medir el estado de los recursos de la máquina sobre la que están corriendo. 
 
 El despliegue de los componentes se hace usando contenedores de Docker, teniendo los siguientes contenedores:
-* **web-converter:** Contiene la API REST y el componente de conversión. Tiene 2G de memoria, 10GB de disco duro y 1 CPU. 
+* **web-converter:**  Corre sobre una distribución Alpine de Linux, tiene 2G de memoria, 10GB de disco duro y 1 CPU. Contiene la API REST y el componente de conversión.
 * **db-converter:** Contiene la base de datos de Postgres
 * **redis-converter:** Contiene la instancia de Redis
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
