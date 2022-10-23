@@ -35,6 +35,7 @@ El despliegue de los componentes se hace usando contenedores de Docker, teniendo
 * **db-converter:** Contiene la base de datos de Postgres
 * **redis-converter:** Contiene la instancia de Redis
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
+
 **Sistemas de terceros o externos requeridos**: Para el envío de los emails de notificación se usa el servidor de gmail.
 ### Herramientas para la prueba
 
