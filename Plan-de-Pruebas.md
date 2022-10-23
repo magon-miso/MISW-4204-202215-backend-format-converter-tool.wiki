@@ -19,6 +19,8 @@ El objetivo principal del ejercicio es medir el rendimiento de la aplicación au
 
 ### Datos de prueba
 
+Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset y alojadas en la máquina local para que los pueda acceder Jmeter de forma aleatoria y un usuario de pruebas con el que se generará el token.
+
 ### Iteraciones
 Se realiza un total de ## iteraciones.
 ### Configuración del sistema
