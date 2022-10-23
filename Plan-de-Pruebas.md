@@ -70,6 +70,8 @@ El despliegue de los componentes se hace usando contenedores de Docker, teniendo
 
 [JMeter](https://jmeter.apache.org/) se usa como herramienta principal para la ejecución de las pruebas. 
 
+Script monitor.py que nos arroja el comportamiento de la CPU, Memoria y uso de disco de la aplicación
+
 ### Métricas
 
 Para el análisis de los resultados se tienen establecidas las siguientes métricas:
