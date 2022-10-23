@@ -10,6 +10,11 @@ El objetivo principal del ejercicio es medir el rendimiento de la aplicación au
 
 ### Descripción general
 
+
+La aplicación permite a los usuarios registrarse, hacer login (autenticarse para usar los servicios), subir archivos de audio para convertirlos a otros formatos (formatos soportados en este iteración: mp3, wav, ogg), descargar los archivos originales y/o los convertidos, consultar sus tareas creadas, consultar tareas específicas, borrar tareas, editar tareas. 
+
+Específicamente vamosd
+
 ### Tipos de pruebas a realizar
 * Pruebas de capacidad
 * Pruebas de carga
