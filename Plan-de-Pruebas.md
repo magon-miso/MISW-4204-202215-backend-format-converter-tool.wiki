@@ -46,7 +46,9 @@ El despliegue de los componentes se hace usando contenedores de Docker, teniendo
 
 Para el análisis de los resultados se tienen establecidas las siguientes métricas:
 
-* Cantidad de usuarios por minuto que puede soportar la aplicación manteniendo un tiempo de respuesta máximo de 1500ms
+* Cantidad de usuarios por minuto que puede soportar la aplicación manteniendo un tiempo de respuesta inferior a 1500ms
 * Cantidad de archivos que pueden ser procesados por la aplicación por minuto, sin exceder un tiempo de procesamiento de 10 minutos por archivo.
 
 ### Riesgos
+
+* Los contenedores que se ejecutan consumen los recursos de la méquina host, que pueden llegar a su máximo y afectar el desempeño de los contenedores
