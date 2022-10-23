@@ -10,10 +10,9 @@ El objetivo principal del ejercicio es medir el rendimiento de la aplicación au
 
 ### Descripción general
 
-
 La aplicación permite a los usuarios registrarse, hacer login (autenticarse para usar los servicios), subir archivos de audio para convertirlos a otros formatos (formatos soportados en este iteración: mp3, wav, ogg), descargar los archivos originales y/o los convertidos, consultar sus tareas creadas, consultar tareas específicas, borrar tareas, editar tareas. 
 
-Específicamente vamosd
+Específicamente vamos 
 
 ### Tipos de pruebas a realizar
 * Pruebas de capacidad
@@ -58,4 +57,4 @@ Para el análisis de los resultados se tienen establecidas las siguientes métri
 
 ### Riesgos
 
-* Los contenedores que se ejecutan consumen los recursos de la méquina host, que pueden llegar a su máximo y afectar el desempeño de los contenedores
+* Los contenedores que se ejecutan consumen los recursos de la máquina host, que pueden llegar a su máximo y afectar el desempeño de los contenedores
