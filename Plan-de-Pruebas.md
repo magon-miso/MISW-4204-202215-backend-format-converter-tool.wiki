@@ -16,7 +16,7 @@ Específicamente vamos a probar la capacidad y desempeño de la aplicación en:
 1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente. Para este caso se inicia con una carga de ## peticiones en un periodo de tiempo de ## minutos, controlando que el tiempo de respuesta no ecceda los 1500 ms.
 2. El componente de conversión de archivos. En este caso se medirá la cantidad de archivos convertidos en un periodo de ## minutos, sin que la conversión de un archivo supere 10 minutos.
 
-Se escogen estas métricas porque se alinean con lo que puede ser una experiencia de usuario aceptable al usar el servicio, que se convierte en  uno de los principales criterios y puede estar presente en los SLA's que hagan parte del proyecto.
+Se escogen estas métricas porque se alinean con lo que puede ser una experiencia de usuario aceptable al usar el servicio, que se convierte en  uno de los principales criterios y puede estar presente en los SLAs que hagan parte del proyecto.
 
 ### Tipos de pruebas a realizar
 * Pruebas de capacidad
