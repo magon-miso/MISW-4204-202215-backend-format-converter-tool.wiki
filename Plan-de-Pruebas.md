@@ -25,7 +25,7 @@ Se escogen estas métricas porque se alinean con lo que puede ser una experienci
 
 ### Criterios de aceptación
 
-Características de la máquina
+Características de la máquina que aloja la herramienta de conversión
 
 | Característica    | Valor       | 
 |-------------------|-------------|
@@ -33,6 +33,15 @@ Características de la máquina
 | RAM               | 2G          |
 | Disk space        | 10G         |
 | OS                | Alpine      |
+
+Características de la máquina que aloja la herramienta Jmeter
+
+| Característica    | Valor       | 
+|-------------------|-------------|
+| CPU               | i5-10400 CPU|
+| RAM               | 32G          |
+| Disk space        | 1T         |
+| OS                | Windows      |
 
 Primer escenario
 | Acción             | Tiempo de respuesta máximo | 
