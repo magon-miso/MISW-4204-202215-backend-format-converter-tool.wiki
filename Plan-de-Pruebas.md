@@ -22,7 +22,19 @@ El objetivo principal del ejecicio es medir el rendimiento de la aplicación aud
 ### Iteraciones
 Se realiza un total de ## iteraciones.
 ### Configuración del sistema
+**Descripción general de la arquitectura**
 
+Como arquitectura de la aplicación se tiene un API REST que recibe las solicitudes desde un cliente, que en este caso de pruebas será JMeter. El API REST se encarga de la autenticación de usuarios y de ejecutar las solicitudes no relacionadas a la conversión de los archivos. 
+
+Las solicitudes relacionadas a tareas para conversión de archivos se persisten en la base de datos usando un motor de Postgres y su ejecución se encola usando una táctica de pubsub con el broker de mensajería Redis, para luego ser recibidas por el componente _Audio Converter_ que se encarga del proceso de conversión.
+
+Existe un componente _Monitor_ creado para medir el estado de los recursos de la máquina sobre la que están corriendo. 
+
+El despliegue de los componentes se hace usando contenedores de Docker, teniendo los siguientes contenedores:
+* **web-converter:** Contiene la API REST y el componente de conversión. Tiene 2G de memoria, 10GB de disco duro y 1 CPU. 
+* **db-converter:** Contiene la base de datos de Postgres
+* **redis-converter:** Contiene la instancia de Redis
+* **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
 ### Herramientas para la prueba
 
 ### Métricas
