@@ -1,0 +1,25 @@
+#### [Home](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki)
+---------
+#### Entrega 1 - Backend REST + Procesamiento Asíncrono
+* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura1)
+* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad1)
+
+---------
+#### Entrega 2 - Despliegue Básico en la Nube Pública
+* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura2)
+* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad2)
+
+---------
+#### Entrega 3 - Escalabilidad en la Capa Web
+* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura3)
+* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad3)
+
+---------
+#### Entrega 4 - Escalabilidad en el Backend
+* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura4)
+* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad4)
+
+---------
+#### Entrega 5 - Despliegue PaaS
+* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura5)
+* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad5)
