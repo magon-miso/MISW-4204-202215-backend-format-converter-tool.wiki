@@ -12,7 +12,9 @@ El objetivo principal del ejercicio es medir el rendimiento de la aplicación au
 
 La aplicación permite a los usuarios registrarse, hacer login (autenticarse para usar los servicios), subir archivos de audio para convertirlos a otros formatos (formatos soportados en este iteración: mp3, wav, ogg), descargar los archivos originales y/o los convertidos, consultar sus tareas creadas, consultar tareas específicas, borrar tareas, editar tareas. 
 
-Específicamente vamos 
+Específicamente vamos a probar la capacidad y desempeño de la aplicación en:
+1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente.
+2. El componente de conversión de archivos.
 
 ### Tipos de pruebas a realizar
 * Pruebas de capacidad
