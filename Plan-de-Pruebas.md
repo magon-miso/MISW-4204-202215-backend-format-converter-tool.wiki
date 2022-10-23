@@ -32,6 +32,7 @@ Características de la máquina
 | CPU               | 1.0         |
 | RAM               | 2G          |
 | Disk space        | 10G         |
+| OS                | Alpine      |
 
 Primer escenario
 | Acción             | Tiempo de respuesta máximo | 
