@@ -21,10 +21,10 @@ La herramienta de conversión de formatos de audio esta en capacidad de atender 
 
 Para el segundo escenario el objetivo es encontrar el número máximo de archivos que puede procesar la herramienta por minuto. Para facilitar esta revisión, se implementó en el audio converter un log que presenta la diferencia de tiempos entre la carga del archivo y el inicio de su conversión. Posteriormente se configuró la herramienta de pruebas JMeter con los siguientes parámetros de threads por minuto: 
 
-| Threads  | Requests/seg| Archivos / min |  
+| Threads  | Requests/seg| Archivos prom / min |  
 |----------|-------------|----------------|
-| 300 |  5 |  279 |
-| 420 | 10 |  338 |
+| 300 |  5 |  35 |
+| 420 | 10 |  35 |
 
 **300 Threads**
 
