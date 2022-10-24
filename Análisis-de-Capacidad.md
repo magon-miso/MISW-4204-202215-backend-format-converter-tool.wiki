@@ -29,8 +29,10 @@ Para el segundo escenario el objetivo es encontrar el número máximo de archivo
 
 ![Archivos procesados por minuto para 300 Threads/min](https://user-images.githubusercontent.com/98719877/197449658-edb600ad-5716-4733-a236-bbb9db6fceb4.png)
 
-
 ![Archivos procesados por minuto para 420 Threads/min](https://user-images.githubusercontent.com/98719877/197449754-13598a2a-fbcb-4f9b-aaa6-70ee870d4dc2.png)
 
+Las gráficas evidencias que indepeniente de la concurrencia, el promedio de archivos procesados por minuto es de apróximadamente 35, esto se explica porque el procesamiento asíncrono solo es atendido por un proceso.
 
+Teniendo en cuenta lo anterior, proponemos mejorar el desempeño de la aplicación implementando un topico por formato origen-destino de conversión y su respectivo proceso suscriptor para ser desplegado cada uno en su respectivo contenedor.
 
+ 
