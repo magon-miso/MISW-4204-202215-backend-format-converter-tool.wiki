@@ -13,8 +13,8 @@ El objetivo principal del ejercicio es medir el rendimiento de la aplicación au
 La aplicación permite a los usuarios registrarse, hacer login (autenticarse para usar los servicios), subir archivos de audio para convertirlos a otros formatos (formatos soportados en este iteración: mp3, wav, ogg), descargar los archivos originales y/o los convertidos, consultar sus tareas creadas, consultar tareas específicas, borrar tareas, editar tareas. 
 
 Específicamente vamos a probar la capacidad y desempeño de la aplicación en:
-1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente. Para este caso se inicia con una carga de ## peticiones en un periodo de tiempo de ## minutos, controlando que el tiempo de respuesta no ecceda los 1500 ms.
-2. El componente de conversión de archivos. En este caso se medirá la cantidad de archivos convertidos en un periodo de ## minutos, sin que la conversión de un archivo supere 10 minutos.
+1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente. Para este caso se inicia con una carga de 300 peticiones en un periodo de tiempo de 1 minuto, controlando que el tiempo de respuesta no ecceda los 1500 ms.
+2. El componente de conversión de archivos. En este caso se medirá la cantidad de archivos convertidos en un periodo de 1 minuto, sin que la conversión de un archivo supere 10 minutos.
 
 Se escogen estas métricas porque se alinean con lo que puede ser una experiencia de usuario aceptable al usar el servicio, que se convierte en  uno de los principales criterios y puede estar presente en los SLAs que hagan parte del proyecto.
 
