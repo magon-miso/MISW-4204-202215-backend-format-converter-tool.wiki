@@ -1,7 +1,7 @@
 #### [Home](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki)
 ---------
 #### Entrega 1 - Backend REST + Procesamiento Asíncrono
-* [Video sustentación- Entrega 1](https://uniandes-my.sharepoint.com/:v:/g/personal/a_foreron_uniandes_edu_co/EXc-kxMFvjNJgNUnf_LfmdkB2Cs-dHo-UMZSDQ4M1Xk0OA?e=uTdSOW)
+* [Video sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/a_foreron_uniandes_edu_co/EXc-kxMFvjNJgNUnf_LfmdkB2Cs-dHo-UMZSDQ4M1Xk0OA?e=uTdSOW)
 * [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura)
 * [Plan de pruebas](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Plan-de-Pruebas)
 * [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Análisis-de-Capacidad)
