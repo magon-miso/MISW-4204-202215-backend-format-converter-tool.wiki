@@ -14,7 +14,7 @@ La aplicación permite a los usuarios registrarse, hacer login (autenticarse par
 
 Específicamente vamos a probar la capacidad y desempeño de la aplicación en:
 1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente. Para este caso se inicia con una carga de 300 peticiones en un periodo de tiempo de 1 minuto, controlando que el tiempo de respuesta no ecceda los 1500 ms.
-2. El componente de conversión de archivos. En este caso se medirá la cantidad de archivos convertidos en un periodo de 1 minuto, sin que el inicio de la conversión de un archivo supere 10 minutos.
+2. El componente de conversión de archivos. En este caso se medirá la cantidad máxima de archivos convertidos en un periodo de 1 minuto, sin que el inicio de la conversión de un archivo supere 10 minutos.
 
 Se escogen estas métricas porque se alinean con lo que puede ser una experiencia de usuario aceptable al usar el servicio, que se convierte en  uno de los principales criterios y puede estar presente en los SLAs que hagan parte del proyecto.
 
