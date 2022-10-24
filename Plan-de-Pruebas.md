@@ -57,6 +57,107 @@ Segundo escenario
 
 Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset y alojadas en la máquina local para que los pueda acceder Jmeter de forma aleatoria y un usuario de pruebas con el que se generará el token.
 
+<html xmlns:v="urn:schemas-microsoft-com:vml"
+xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:x="urn:schemas-microsoft-com:office:excel"
+xmlns="http://www.w3.org/TR/REC-html40">
+
+<head>
+
+<meta name=ProgId content=Excel.Sheet>
+<meta name=Generator content="Microsoft Excel 15">
+<link id=Main-File rel=Main-File
+href="file:///C:/Users/cesar/AppData/Local/Temp/msohtmlclip1/01/clip.htm">
+<link rel=File-List
+href="file:///C:/Users/cesar/AppData/Local/Temp/msohtmlclip1/01/clip_filelist.xml">
+<style>
+<!--table
+	{mso-displayed-decimal-separator:"\,";
+	mso-displayed-thousand-separator:"\.";}
+@page
+	{margin:.75in .7in .75in .7in;
+	mso-header-margin:.3in;
+	mso-footer-margin:.3in;}
+tr
+	{mso-height-source:auto;}
+col
+	{mso-width-source:auto;}
+br
+	{mso-data-placement:same-cell;}
+td
+	{padding-top:1px;
+	padding-right:1px;
+	padding-left:1px;
+	mso-ignore:padding;
+	color:black;
+	font-size:11.0pt;
+	font-weight:400;
+	font-style:normal;
+	text-decoration:none;
+	font-family:Calibri, sans-serif;
+	mso-font-charset:0;
+	mso-number-format:General;
+	text-align:general;
+	vertical-align:bottom;
+	border:none;
+	mso-background-source:auto;
+	mso-pattern:auto;
+	mso-protection:locked visible;
+	white-space:nowrap;
+	mso-rotate:0;}
+.xl63
+	{mso-number-format:0;}
+-->
+</style>
+</head>
+
+<body link="#0563C1" vlink="#954F72">
+
+
+
+  | Archivo | Tamaño en bites
+-- | -- | --
+1 | acdc-back-in-black-official-video.mp3 | 10109782
+2 | acdc-tnt.mp3 | 7823079
+3 | andres-calamaro-loco-videoclip-oficial.mp3 | 7553453
+4 | aterciopelados-bolero-falaz-cover-audio.mp3 | 7496269
+5 | aterciopelados-el-sortilegio-audio.mp3 | 9098772
+6 | aterciopelados-rompecabezas.mp3 | 8060624
+7 | blaze of glory.wav | 60000812
+8 | boys II men - end of the road.mp3 | 5599488
+9 | el-matador.mp3 | 9937388
+10 | en-la-ciudad-de-la-furia-remasterizado-2007.mp3 | 12472960
+11 | faint-official-music-video-linkin-park.mp3 | 6933602
+12 | in-the-end-official-hd-music-video-linkin-park.mp3 | 7790304
+13 | instant-crush.mp3 | 11940077
+14 | led-zeppelin-whole-lotta-love-official-music-video.mp3 | 10230311
+15 | los-fabulosos-cadillacs-calaveras-y-diablitos-cover-audio.mp3 | 8697286
+16 | los-fabulosos-cadillacs-el-satanico-dr-cadillac-version-93-cover-audio.mp3 | 9117698
+17 | los-fabulosos-cadillacs-siguiendo-la-luna-cover-audio.mp3 | 10285289
+18 | los-fabulosos-cadillacs-vasos-vacios-official-audio.mp3 | 10504983
+19 | mal-bicho.mp3 | 8097167
+20 | megadeth-holy-warsthe-punishment-due.mp3 | 13583890
+21 | numb-official-music-video-linkin-park.mp3 | 6763605
+22 | soda-stereo-el-rito-official-audio.mp3 | 12898313
+23 | soda-stereo-nada-personal-official-audio.mp3 | 11106257
+24 | soda-stereo-signos-official-audio.mp3 | 10992422
+25 | soda-stereo-tratame-suavemente-official-audio.mp3 | 7686964
+26 | soda-stereo-un-misil-en-mi-placard-official-audio.mp3 | 7002135
+27 | symphony-of-destruction.mp3 | 9096328
+28 | te-para-tres-soda-stereo.mp3 | 6478458
+29 | the-strokes-last-nite-official-music-video.mp3 | 6340223
+30 | the-strokes-reptilia-official-music-video.mp3 | 7082246
+31 | the-strokes-someday-official-music-video.mp3 | 6179220
+32 | the-strokes-under-cover-of-darkness-official-music-video.mp3 | 9745443
+33 | the-strokes-you-only-live-once-official-music-video.mp3 | 5954774
+
+
+
+</body>
+
+</html>
+
+
 ### Iteraciones
 Se realiza un total de 5 iteraciones para el primer escenario y 2 para el segundo escenario.
 
