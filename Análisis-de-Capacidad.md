@@ -26,8 +26,11 @@ Para el segundo escenario el objetivo es encontrar el número máximo de archivo
 | 300 |  5 |  279 |
 | 420 | 10 |  338 |
 
+**300 Threads**
 
 ![Archivos procesados por minuto para 300 Threads/min](https://user-images.githubusercontent.com/98719877/197449658-edb600ad-5716-4733-a236-bbb9db6fceb4.png)
+
+**420 Threads**
 
 ![Archivos procesados por minuto para 420 Threads/min](https://user-images.githubusercontent.com/98719877/197449754-13598a2a-fbcb-4f9b-aaa6-70ee870d4dc2.png)
 
