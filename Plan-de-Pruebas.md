@@ -46,7 +46,7 @@ Características de la máquina que aloja la herramienta Jmeter
 Primer escenario
 | Acción             | Tiempo de respuesta máximo | 
 |--------------------|----------------------------|
-| Conversión archivo | 1500ms                     |
+| Tiempo de respuesta petición | 1500ms                     |
 
 Segundo escenario
 | Acción             | Tiempo de conversión máximo | 
