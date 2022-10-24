@@ -1,14 +1,21 @@
-### Análisis de Capacidad
+### Análisis de Capacidad - Escenario 1
 
-Como arquitectura de la aplicación se tiene un API REST que recibe las solicitudes desde un cliente, que en este caso de pruebas será JMeter. El API REST se encarga de la autenticación de usuarios y de ejecutar las solicitudes no relacionadas a la conversión de los archivos. 
+Para el primer escenario el objetivo es encontrar el número máximo de requests por minuto que puede atender la herramienta sin superar los 1500 ms promedio de respuesta.
 
-El despliegue de los componentes se hace usando contenedores de Docker, teniendo los siguientes contenedores:
-* **web-converter:** Contiene la API REST y el componente de conversión
-* **db-converter:** Contiene la base de datos de Postgres
+Para ello configuramos en la herramienta de pruebas JMeter con los siguientes parámetros de threads por minuto, obteniendo la respectiva media de respuesta en ms: 
 
-### Escenario 1
-![modelo_contexto](https://user-images.githubusercontent.com/98893623/197401931-3a805237-3225-4666-b7db-acfad1b1ec1c.png)
+| Threads  | Requests/seg| Tiempo promedio (ms) |  
+|----------|-------------|----------------------|
+| 300 |  5 |  279 |
+| 600 | 10 |  338 |
+| 720 | 12 | 1132 |
+| 780 | 13 |  650 |
+| 840 | 14 | 1510 |
+| 900 | 15 | 6664 |
 
+![Tiempo Promedio (ms) vs Concurrencia (request/seg)](https://user-images.githubusercontent.com/98719877/197449122-3c924795-f885-4e7f-bd2f-c570e687e164.png)
 
-### Escenario 2
+La herramienta de conversión de formatos de audio esta en capacidad de atender apróximadamente 840 requests por minuto con un tiempo respuesta promedio inferior a 1.5 segundos.
+
+### Análisis de Capacidad - Escenario 2
 ![modelo_contexto](https://user-images.githubusercontent.com/98893623/197401931-3a805237-3225-4666-b7db-acfad1b1ec1c.png)
