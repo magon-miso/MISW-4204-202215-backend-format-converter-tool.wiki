@@ -18,4 +18,19 @@ Para ello configuramos en la herramienta de pruebas JMeter con los siguientes pa
 La herramienta de conversión de formatos de audio esta en capacidad de atender apróximadamente 840 requests por minuto con un tiempo respuesta promedio inferior a 1.5 segundos.
 
 ### Análisis de Capacidad - Escenario 2
-![modelo_contexto](https://user-images.githubusercontent.com/98893623/197401931-3a805237-3225-4666-b7db-acfad1b1ec1c.png)
+
+Para el segundo escenario el objetivo es encontrar el número máximo de archivos que puede procesar la herramienta por minuto. Para facilitar esta revisión, se implementó en el audio converter un log que presenta la diferencia de tiempos entre la carga del archivo y el inicio de su conversión. Posteriormente se configuró la herramienta de pruebas JMeter con los siguientes parámetros de threads por minuto: 
+
+| Threads  | Requests/seg| Archivos / min |  
+|----------|-------------|----------------|
+| 300 |  5 |  279 |
+| 420 | 10 |  338 |
+
+
+![Archivos procesados por minuto para 300 Threads/min](https://user-images.githubusercontent.com/98719877/197449658-edb600ad-5716-4733-a236-bbb9db6fceb4.png)
+
+
+![Archivos procesados por minuto para 420 Threads/min](https://user-images.githubusercontent.com/98719877/197449754-13598a2a-fbcb-4f9b-aaa6-70ee870d4dc2.png)
+
+
+
