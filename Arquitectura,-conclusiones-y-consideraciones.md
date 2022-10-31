@@ -1,5 +1,18 @@
 # Arquitectura
 
+### Descripción general de la arquitectura
+Como arquitectura de la aplicación se tiene un API REST que recibe las solicitudes desde un cliente, que en este caso de pruebas será JMeter. El API REST se encarga de la autenticación de usuarios y de ejecutar las solicitudes no relacionadas a la conversión de los archivos.
+
+Las solicitudes relacionadas a tareas para conversión de archivos se persisten en la base de datos usando una instancia de Google Cloud SQL Postgres y su ejecución se encola usando una táctica de pubsub con el broker de mensajería Redis, para luego ser recibidas por el componente Audio Converter que se encarga del proceso de conversión.
+
+El despliegue de los componentes se hace usando instancias de Compute Engine, cada una con una tarea específica:
+
+web-converter: Contiene la API REST
+worker: Contiene los diferentes métodos de conversiónd de archivos de audio
+file-storage: Instancia encargada del almacenamiento de los archivos para poder ser compartidos entre máquinas virtuales
+redis-converter: Contiene la instancia de Redis
+jmeter: Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés
+
 ### Modelo de contexto
 
 ![Contexto](https://user-images.githubusercontent.com/99229818/198921893-8cc96dcb-1faf-4d7f-97ed-7d2905810e9c.PNG)
