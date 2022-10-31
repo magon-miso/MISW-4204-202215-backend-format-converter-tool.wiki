@@ -4,7 +4,7 @@ El objetivo principal del ejercicio es medir el rendimiento de la aplicación au
 
 ### Objetivos específicos
 
-* Obtener a través de pruebas iterativas de rendimiento, el máximo de usuarios por minuto que puede soportar la aplicación, dado un tiempo de respuesta máximo de 1500ms por petición y una infraestructura compuesta por 2G de memoria y 1 CPU 
+* Obtener a través de pruebas iterativas de rendimiento, el máximo de usuarios por minuto que puede soportar la aplicación, sin superar un tiempo de respuesta de 1500ms por petición.
 
 * Definir mediante pruebas de estrés, cuántos archivos pueden ser procesados por la aplicación por minuto dado un tiempo de procesamiento máximo de 10 minutos por archivo.
 
@@ -13,8 +13,11 @@ El objetivo principal del ejercicio es medir el rendimiento de la aplicación au
 La aplicación permite a los usuarios registrarse, hacer login (autenticarse para usar los servicios), subir archivos de audio para convertirlos a otros formatos (formatos soportados en este iteración: mp3, wav, ogg), descargar los archivos originales y/o los convertidos, consultar sus tareas creadas, consultar tareas específicas, borrar tareas, editar tareas. 
 
 Específicamente vamos a probar la capacidad y desempeño de la aplicación en:
-1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente. Para este caso se inicia con una carga de 300 peticiones en un periodo de tiempo de 1 minuto, controlando que el tiempo de respuesta no ecceda los 1500 ms.
-2. El componente de conversión de archivos. En este caso se medirá la cantidad máxima de archivos convertidos en un periodo de 1 minuto, sin que el inicio de la conversión de un archivo supere 10 minutos.
+
+1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente. Para este caso se inicia con una carga de 60 peticiones en un periodo de tiempo de 1 minuto, controlando que el tiempo de respuesta no ecceda los 1500 ms, dicha carga se aumenta progresivamente.
+2. El componente de conversión de archivos. En este caso se medirá la cantidad promedio de archivos convertidos por minuto, sin que el inicio de la conversión de un archivo supere 10 minutos desde el momento que se recibe la petición. Se iniciará con 60 archivos enviados para procesamiento y se aumentará la carga gradualmente.
+
+Por cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados. (Ver las tablas de iteraciones de la sección iteraciones).
 
 Se escogen estas métricas porque se alinean con lo que puede ser una experiencia de usuario aceptable al usar el servicio, que se convierte en  uno de los principales criterios y puede estar presente en los SLAs que hagan parte del proyecto.
 
@@ -170,7 +173,7 @@ td
 
 
 ### Iteraciones
-En la siguiente tabla se muestran las iteraciones que se levaron a cabo en cada escenario por prueba. Hicimos varias iteraciones de la mismas pruebas con el fin de tener resultados estadísticamente más significativos.
+En la siguiente tabla se muestran las iteraciones que se llevaron a cabo en cada escenario por prueba. En cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados
 
 **Tabla de iteraciones Escenario 1**
 
