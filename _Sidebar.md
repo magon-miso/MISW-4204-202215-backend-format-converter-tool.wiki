@@ -10,6 +10,7 @@
 ---------
 #### Entrega 2 - Despliegue Básico en la Nube Pública
 * [Arquitectura, conclusiones y consideraciones](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura,-conclusiones-y-consideraciones)
+* [Plan de pruebas](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Plan-de-pruebas---Entrega-2)
 * [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad2)
 
 ---------
