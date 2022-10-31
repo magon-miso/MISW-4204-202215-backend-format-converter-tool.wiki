@@ -26,6 +26,7 @@ Se escogen estas métricas porque se alinean con lo que puede ser una experienci
 ### Criterios de aceptación
 
 Características de la máquina que aloja la herramienta de conversión
+_**Modificar las características con las nuevas VM de GCP**_
 
 | Característica    | Valor       | 
 |-------------------|-------------|
@@ -157,7 +158,11 @@ td
 
 
 ### Iteraciones
-Se realiza un total de 5 iteraciones para el primer escenario y 2 para el segundo escenario.
+En la siguiente tabla se muestran las iteraciones que se levaron a cabo en cada escenario por prueba. Hicimos varias iteraciones de la mismas pruebas con el fin de tener resultados estadísticamente más significativos.
+
+**Tabla de iteraciones Escenario 1**
+
+**Tabla de iteraciones Escenario 2**
 
 ### Configuración del sistema
 **Descripción general de la arquitectura**
