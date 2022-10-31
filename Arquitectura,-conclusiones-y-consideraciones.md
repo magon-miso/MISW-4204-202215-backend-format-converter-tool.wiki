@@ -7,11 +7,11 @@ Las solicitudes relacionadas a tareas para conversión de archivos se persisten 
 
 El despliegue de los componentes se hace usando instancias de Compute Engine, cada una con una tarea específica:
 
-web-converter: Contiene la API REST
-worker: Contiene los diferentes métodos de conversiónd de archivos de audio
-file-storage: Instancia encargada del almacenamiento de los archivos para poder ser compartidos entre máquinas virtuales
-redis-converter: Contiene la instancia de Redis
-jmeter: Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés
+* web-converter: Contiene la API REST
+* worker: Contiene los diferentes métodos de conversiónd de archivos de audio
+* file-storage: Instancia encargada del almacenamiento de los archivos para poder ser compartidos entre máquinas virtuales
+* redis-converter: Contiene la instancia de Redis
+* jmeter: Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés
 
 ### Modelo de contexto
 
