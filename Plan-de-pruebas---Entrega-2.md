@@ -25,17 +25,29 @@ Se escogen estas métricas porque se alinean con lo que puede ser una experienci
 
 ### Criterios de aceptación
 
-Características de la máquina que aloja la herramienta de conversión
-_**Modificar las características con las nuevas VM de GCP**_
+Para los componente _web-server_, _converter_ y _fileserver_ se crearon 3 máquinas virtuales de GCP (Compute Engine), cada una con las siguientes características:
 
 | Característica    | Valor       | 
 |-------------------|-------------|
-| CPU               | 1.0         |
-| RAM               | 2G          |
+| Tipo VM           | e2-small |
+| CPU               | 2 CPU Virtuales         |
+| RAM               | 4G          |
 | Disk space        | 10G         |
-| OS                | Alpine      |
+| Imagen OS | Debian GNU/Linux 11 (bullseye) |
+| Zona | us-west4-b |
 
-Características de la máquina que aloja la herramienta Jmeter
+Características de la máquina virtual que aloja a _Redis_, la cual fue creada en base a una imagen de Docker:
+| Característica    | Valor       | 
+|-------------------|-------------|
+| Tipo VM           | e2-small |
+| CPU               | 2 CPU Virtuales         |
+| RAM               | 4G          |
+| Disk space        | 10G         |
+| Imagen OS | Container Optimized OS (cos-stable-101-17162-40-16) |
+| Zona | us-west4-b |
+
+
+Características de la máquina que aloja la herramienta Jmeter:
 
 | Característica    | Valor       | 
 |-------------------|-------------|
@@ -54,9 +66,9 @@ Segundo escenario
 |--------------------|-----------------------------|
 | Conversión archivo | 10min                      |
 
-### Datos de prueba
+### Datos de Prueba
 
-Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset y alojadas en la máquina local para que los pueda acceder Jmeter de forma aleatoria y un usuario de pruebas con el que se generará el token.
+Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset y alojadas en la máquina que hospeda a Jmeter para que los pueda acceder de forma aleatoria y un usuario de pruebas con el que se generará el token.
 
 <html xmlns:v="urn:schemas-microsoft-com:vml"
 xmlns:o="urn:schemas-microsoft-com:office:office"
