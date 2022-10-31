@@ -8,6 +8,10 @@
 
 ![modelo_clases](https://user-images.githubusercontent.com/98893623/197403047-9c3483bc-9117-466a-b10f-1dcfdec7d7eb.png)
 
+### Diagrama de componentes
+
+![Componentes](https://user-images.githubusercontent.com/99229818/198923020-683e93d6-1dfd-408d-ad2e-7ff8c3560be1.PNG)
+
 ### Modelo de despliegue
 
 ![Entrega2](https://user-images.githubusercontent.com/99229818/198915081-eeaf593b-4862-41cc-acba-701a39e2719b.PNG)
