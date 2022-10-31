@@ -6,7 +6,7 @@ El objetivo principal del ejercicio es medir el rendimiento de la aplicación au
 
 * Obtener a través de pruebas iterativas de rendimiento, el máximo de usuarios por minuto que puede soportar la aplicación, dado un tiempo de respuesta máximo de 1500ms por petición y una infraestructura compuesta por 2G de memoria y 1 CPU 
 
-* Definir mediante pruebas de estrés, cuántos archivos que puede ser procesada por la aplicación por minuto dado un tiempo de procesamiento máximo de 10 minutos por archivo.
+* Definir mediante pruebas de estrés, cuántos archivos pueden ser procesados por la aplicación por minuto dado un tiempo de procesamiento máximo de 10 minutos por archivo.
 
 ### Descripción general
 
