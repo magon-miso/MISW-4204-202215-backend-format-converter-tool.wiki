@@ -9,7 +9,7 @@
 
 ---------
 #### Entrega 2 - Despliegue Básico en la Nube Pública
-* [Video sustentación]()
+* [Video sustentación](https://uniandes-my.sharepoint.com/:v:/g/personal/a_foreron_uniandes_edu_co/Ef_1Xz2Nwh9Nt_2lI3I2-OUBj4htY_DCVOjNjEG9kimKdw?e=FaZLqj)
 * [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura-Entrega-2)
 * [Plan de pruebas](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Plan-de-pruebas---Entrega-2)
 * [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/An%C3%A1lisis-de-Capacidad---Entrega-2)
