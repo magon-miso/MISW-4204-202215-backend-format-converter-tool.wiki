@@ -1,25 +1,35 @@
 ## Escenario 1 - Monitoreo Recursos
 
+### 60 Threads en 60 segs - 1 request/seg: CPU se mantiene por debajo del 20%, memoria estable entre 22% y 24% en las 3 iteraciones.
 ![webserver-escenario1-01-60-60](https://user-images.githubusercontent.com/98719877/199150829-bcb439ae-8cac-4514-8baa-aa035e17678e.png)
 
+### 120 Threads en 60 segs - 1 request/seg: CPU oscila entre el 30% y 40%, memoria estable entre 22% y 24% en las 3 iteraciones. 
 ![webserver-escenario1-02-120-60](https://user-images.githubusercontent.com/98719877/199150844-1c46bff1-7912-42b6-9f46-0cd548438454.png)
 
+### 180 Threads en 60 segs - 1 request/seg: CPU oscila entre el 40% y 60%, memoria estable entre 22% y 24% en las 3 iteraciones.
 ![webserver-escenario1-03-180-60](https://user-images.githubusercontent.com/98719877/199150848-22a3f127-6d9f-41c1-9e76-bcd8db8757a2.png)
 
+### 240 Threads en 60 segs - 1 request/seg: CPU oscila entre el 50% y 75%, memoria estable entre 22% y 24% en las 3 iteraciones.
 ![webserver-escenario1-04-240-60](https://user-images.githubusercontent.com/98719877/199150856-0917da9f-4393-418a-8166-f376a31cb79b.png)
 
+### 300 Threads en 60 segs - 1 request/seg: CPU oscila entre el 80% y 100%, memoria estable entre 22% y 24% en las 3 iteraciones.
 ![webserver-escenario1-05-300-60](https://user-images.githubusercontent.com/98719877/199150864-0bdf6bc4-f006-49f9-905b-492709dd1978.png)
 
+### 360 Threads en 60 segs - 1 request/seg: CPU oscila entre el 80% y 105%, memoria estable entre 22% y 24% en las 3 iteraciones.
 ![webserver-escenario1-06-360-60](https://user-images.githubusercontent.com/98719877/199150869-9f1eae0b-d6b4-446f-a548-8da487d08c89.png)
 
 ## Escenario 2 - Monitoreo Recursos
 
+### 60 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 2:15 mientras procesa 60 archivos, memoria estable por debajo del 20% en las 3 iteraciones.
 ![worker-escenario2-01-60-60](https://user-images.githubusercontent.com/98719877/199150878-5ea27139-a8b5-44ae-8530-a8c8d5d80b3a.png)
 
+### 120 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 5:25 mientras procesa 120 archivos, memoria estable por debajo del 20% en las 3 iteraciones. 
 ![worker-escenario2-02-120-60](https://user-images.githubusercontent.com/98719877/199150954-7f46d3ce-7ceb-436f-9948-e8b24f7d5d99.png)
 
+### 180 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 8:37 mientras procesa 180 archivos, memoria estable entre 22% y 24% en las 3 iteraciones.
 ![worker-escenario2-03-180-60](https://user-images.githubusercontent.com/98719877/199150969-96aa583c-8f28-4565-8484-16976d4d0a64.png)
 
+### 240 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 12:07 mientras procesa 240 archivos, memoria estable entre 22% y 24% en las 3 iteraciones
 ![worker-escenario2-04-240-60](https://user-images.githubusercontent.com/98719877/199150984-a6a34eac-a908-4958-8827-70f71b2342e9.png)
 
 
