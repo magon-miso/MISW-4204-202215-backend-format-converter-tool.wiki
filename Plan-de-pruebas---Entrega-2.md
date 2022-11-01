@@ -186,10 +186,10 @@ Como arquitectura de la aplicación se tiene un API REST que recibe las solicitu
 
 Las solicitudes relacionadas a tareas para conversión de archivos se persisten en la base de datos usando un motor de Postgres y su ejecución se encola usando una táctica de pubsub con el broker de mensajería Redis, para luego ser recibidas por el componente _Audio Converter_ que se encarga del proceso de conversión.
 
-Existe un componente _Monitor_ creado para medir el estado de los recursos de la máquina sobre la que están corriendo. 
-
 El despliegue de los componentes se hace usando contenedores de Docker, teniendo los siguientes contenedores:
-* **web-converter:**  Corre sobre una distribución Alpine de Linux, tiene 2G de memoria, 10GB de disco duro y 1 CPU. Contiene la API REST y el componente de conversión, ambos implementados en Flask, ejecutado sobre Nginx y Guicorn (configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes).
+* **web-converter:**  Contiene el componente de conversión implementado en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro.
+
+Corre sobre una distribución Alpine de Linux, tiene 2G de memoria, 10GB de disco duro y 1 CPU. Contiene la API REST y el componente de conversión, ambos implementados en Flask, ejecutado sobre Nginx y Guicorn (configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes).
 * **db-converter:** Contiene la base de datos de Postgres. Usa la imagen oficial de [Postgres](https://hub.docker.com/_/postgres) en Dockerhub que corre sobre la distribución Alpine de Linux.
 * **redis-converter:** Contiene la instancia de Redis. Usa la imagen oficial de [Redis](https://hub.docker.com/_/redis) en Dockerhub que corre sobre la distribución Alpine de Linux.
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
@@ -200,7 +200,7 @@ El despliegue de los componentes se hace usando contenedores de Docker, teniendo
 
 [JMeter](https://jmeter.apache.org/) se usa como herramienta principal para la ejecución de las pruebas. 
 
-Script monitor.py que nos arroja el comportamiento de la CPU, Memoria y uso de disco de la aplicación
+Herramientas de monitoreo de las VMs que ofrece GCP par medir el comportamiento de la CPU, Memoria y uso de disco de la aplicación.
 
 ### Métricas
 
