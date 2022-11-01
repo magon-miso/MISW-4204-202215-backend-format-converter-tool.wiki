@@ -38,3 +38,13 @@ Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el 
 * El uso de sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos.
 
 ## Limitaciones del despliegue
+
+Las limítaciones que evidenció el equipo y que son puntos de mejora para siguientes implementaciones son las siguientes:
+
+* La librería que soporta la conversión de archivos presentó comportamientos erroneos con algunos archivos, comportamientos que no se evidenciaron en los contenedores que tenían a Alpine como sistema operativo.
+
+* El no manejo de las excepciones hacía que en algunas pruebas los procesos pararan y dejara de convertir archivos
+
+* El uso de máquinas virtuales agregó complejidad al despliegue, ya que para correr las aplicaciones había que instalar todas las dependencias necesarias para ejecutarla correctamente y si se creaba una nueva máquina virtual se debía seguir repetir el mísmo proceso.
+
+* Al principio se intentó usar Docker en una máqina virtual, pero la conexión con la instancia de NFS no pudo ser obtenida dentro del contenedor que alojaba la aplicación. 
