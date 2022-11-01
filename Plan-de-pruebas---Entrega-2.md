@@ -186,12 +186,18 @@ Como arquitectura de la aplicación se tiene un API REST que recibe las solicitu
 
 Las solicitudes relacionadas a tareas para conversión de archivos se persisten en la base de datos usando un motor de Postgres y su ejecución se encola usando una táctica de pubsub con el broker de mensajería Redis, para luego ser recibidas por el componente _Audio Converter_ que se encarga del proceso de conversión.
 
-El despliegue de los componentes se hace usando contenedores de Docker, teniendo los siguientes contenedores:
-* **web-converter:**  Contiene el componente de conversión implementado en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro.
+El despliegue de los componentes se hace usando los servicios Compute Engine y Cloud SQL ofrecidos por GCP:
 
-Corre sobre una distribución Alpine de Linux, tiene 2G de memoria, 10GB de disco duro y 1 CPU. Contiene la API REST y el componente de conversión, ambos implementados en Flask, ejecutado sobre Nginx y Guicorn (configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes).
-* **db-converter:** Contiene la base de datos de Postgres. Usa la imagen oficial de [Postgres](https://hub.docker.com/_/postgres) en Dockerhub que corre sobre la distribución Alpine de Linux.
-* **redis-converter:** Contiene la instancia de Redis. Usa la imagen oficial de [Redis](https://hub.docker.com/_/redis) en Dockerhub que corre sobre la distribución Alpine de Linux.
+* **web-converter:**  Contiene la API REST implementada en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro.
+
+* **worker:** Contiene el componente de conversión implementado en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro. Ejecutado sobre Guicorn (configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes).
+
+* **fileserver-converter:**  Contiene un servidor de NFS que comparte la carpeta audio tanto para la API REST como para el componente Converter. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro.
+
+* **db-converter:** Contiene la base de datos de Postgres. Corre sobre una instancia del servicio Cloud SQL de GCP.
+
+* **redis-converter:** Contiene la instancia de Redis. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro.
+
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
 
 **Sistemas de terceros o externos requeridos**: Para el envío de los emails de notificación se usa el servidor de gmail.
