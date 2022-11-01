@@ -1,5 +1,3 @@
-# Análisis de capacidad
-
 ## Escenario 1 - Monitoreo Recursos
 
 ![webserver-escenario1-01-60-60](https://user-images.githubusercontent.com/98719877/199150829-bcb439ae-8cac-4514-8baa-aa035e17678e.png)
