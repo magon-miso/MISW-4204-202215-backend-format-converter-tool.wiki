@@ -17,7 +17,7 @@ Específicamente vamos a probar la capacidad y desempeño de la aplicación en:
 1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente. Para este caso se inicia con una carga de 60 peticiones en un periodo de tiempo de 1 minuto, controlando que el tiempo de respuesta no ecceda los 1500 ms, dicha carga se aumenta progresivamente.
 2. El componente de conversión de archivos. En este caso se medirá la cantidad promedio de archivos convertidos por minuto, sin que el inicio de la conversión de un archivo supere 10 minutos desde el momento que se recibe la petición. Se iniciará con 60 archivos enviados para procesamiento y se aumentará la carga gradualmente.
 
-Por cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados. (Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad2)).
+Por cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados. (Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/An%C3%A1lisis-de-Capacidad---Entrega-2)).
 
 Se escogen estas métricas porque se alinean con lo que puede ser una experiencia de usuario aceptable al usar el servicio, que se convierte en  uno de los principales criterios y puede estar presente en los SLAs que hagan parte del proyecto.
 
@@ -175,7 +175,7 @@ td
 ### Iteraciones
 En la siguiente tabla se muestran las iteraciones que se llevaron a cabo en cada escenario por prueba. En cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados
 
-(Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad2)).
+(Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/An%C3%A1lisis-de-Capacidad---Entrega-2)).
 
 ### Configuración del sistema
 **Descripción general de la arquitectura**
