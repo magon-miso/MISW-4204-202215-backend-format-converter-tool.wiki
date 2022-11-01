@@ -50,6 +50,13 @@
 
 
 ## Comparación de los resultados
+Al validar las pruebas de carga se evidencia que en esta ocasión la cantidad de archivos procesados es menor a los resultados presentados en la primera entrega.
+
+Lo anterior puede obedecer a los siguientes supuestos:  
+* El despliegue y ejecución de las pruebas en esta ocasión se realizó sobre máquinas virtuales con S.O. más robusto a diferencia de la implementación local que se realizó desde contenedores con S.O. Alpine
+* La selección de las instancias implementadas en el despliegue que en algunas ocasiones realizaban uso de CPU con núcleo compartido, lo que reduce la capacidad de procesamiento.
+* Se añadió tiempo de latencia a las carga de imágenes desde la aplicación dado a que ahora se debía implementar servidores de archivos externos.
+
 
 ## Consideraciones necesarias para escalar las aplicaciones para que soporte miles de usuarios
 
