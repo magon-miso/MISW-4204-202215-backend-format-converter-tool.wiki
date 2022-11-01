@@ -34,7 +34,7 @@ Para los componente _web-server_, _converter_ y _fileserver_ se crearon 3 máqui
 |-------------------|-------------|
 | Tipo VM           | e2-small |
 | CPU               | 2 CPU Virtuales         |
-| RAM               | 4G          |
+| RAM               | 2G          |
 | Disk space        | 10G         |
 | Imagen OS | Debian GNU/Linux 11 (bullseye) |
 | Zona | us-west4-b |
@@ -44,7 +44,7 @@ Características de la máquina virtual que aloja a _Redis_, la cual fue creada 
 |-------------------|-------------|
 | Tipo VM           | e2-small |
 | CPU               | 2 CPU Virtuales         |
-| RAM               | 4G          |
+| RAM               | 2G          |
 | Disk space        | 10G         |
 | Imagen OS | Container Optimized OS (cos-stable-101-17162-40-16) |
 | Zona | us-west4-b |
@@ -173,9 +173,7 @@ td
 
 
 ### Iteraciones
-En la siguiente tabla se muestran las iteraciones que se llevaron a cabo en cada escenario por prueba. En cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados
-
-(Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/An%C3%A1lisis-de-Capacidad---Entrega-2)).
+En la siguiente tabla se muestran las iteraciones que se llevaron a cabo en cada escenario por prueba. En cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados (Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/An%C3%A1lisis-de-Capacidad---Entrega-2)).
 
 ### Configuración del sistema
 **Descripción general de la arquitectura**
@@ -216,3 +214,8 @@ Para el análisis de los resultados se tienen establecidas las siguientes métri
 ### Riesgos
 
 * La variabilidad en el tamaño de los archivos utilizados puede representar un riesgo en la consistencia de los resultados obtenidos, sin embargo consideramos importante tener en cuenta la variabilidad de los datos.
+
+* Potencial latencia introducida por el file server y/o la base de datos postgresql en modo development.
+
+* Integración file server desde los contenedores.
+
