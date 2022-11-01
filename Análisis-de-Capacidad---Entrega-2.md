@@ -41,20 +41,20 @@ Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el 
 
 * El uso de contenedores facilitaría el despliegue de las aplicaciones, su portabilidad y su escalamiento horizontal. Esto permitiría manejar de manera más eficiente los recursos.
 
-* En el componente asíncrono encargado de las tareas de conversión, el uso de más hilos de ejecución permitiría mayor cantidad de archivos procesados.
+* En el componente asíncrono encargado de las tareas de conversión, el uso de más hilos de ejecución permitiría mayor cantidad de archivos procesados en paralelo.
 
-* El cambio del método pub/sub a una cola de mensajes, permitiría lograr el escalamiento horizontal que queremos implementar con los contenedores.
+* El cambio del método pub/sub a una cola de mensajes, permitiría lograr el escalamiento horizontal que queremos implementar con los contenedores, evitando multi procesamiento de un mismo archivo.
 
 * El uso de sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos.
 
 ## Limitaciones del despliegue
 
-Las limítaciones que evidenció el equipo y que son puntos de mejora para siguientes implementaciones son las siguientes:
+Las limitaciones que evidenció el equipo y que son puntos de mejora para siguientes implementaciones son las siguientes:
 
-* La librería que soporta la conversión de archivos presentó comportamientos erroneos con algunos archivos, comportamientos que no se evidenciaron en los contenedores que tenían a Alpine como sistema operativo.
+* La librería ffmpeg que soporta la conversión de archivos presentó comportamientos erróneos durante el procesamiento de algunos de éstos, comportamiento que no se evidenció en el despliegue de la primera entrega en contenedores con sistema operativo Alpine, a pesar que se trataba de la misma lista de audios.
 
-* El no manejo de las excepciones hacía que en algunas pruebas los procesos pararan y dejara de convertir archivos
+* El no manejo de las excepciones por parte del proceso worker impactó algunas pruebas deteniendo el procesamiento y el servicio en si mismo.
 
-* El uso de máquinas virtuales agregó complejidad al despliegue, ya que para correr las aplicaciones había que instalar todas las dependencias necesarias para ejecutarla correctamente y si se creaba una nueva máquina virtual se debía seguir repetir el mísmo proceso.
+* El uso de máquinas virtuales agregó complejidad al despliegue, ya que para correr las aplicaciones había que instalar todas las dependencias necesarias para ejecutarla correctamente y si se creaba una nueva máquina virtual se debía repetir el mismo proceso.
 
-* Al principio se intentó usar Docker en una máqina virtual, pero la conexión con la instancia de NFS no pudo ser obtenida dentro del contenedor que alojaba la aplicación. 
+* Al principio se intentó usar Docker en una máquina virtual, pero la conexión con la instancia de NFS no pudo ser obtenida dentro del contenedor que alojaba la aplicación. 
