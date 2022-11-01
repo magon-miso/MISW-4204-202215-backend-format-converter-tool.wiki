@@ -56,8 +56,8 @@
 Al validar las pruebas de carga se evidencia que para esta segunda entrega con implementación en la nube la cantidad de archivos procesados es menor a los resultados presentados en la primera entrega (22 vs 35) y adicionalmente los request por minuto también disminuyeron de aproximadamente 900 a 360.
 
 Lo anterior puede obedecer a los siguientes supuestos:  
-* El despliegue y ejecución de las pruebas en esta ocasión se realizó sobre máquinas virtuales con S.O. Debian, a diferencia de la implementación local que se realizó desde contenedores con S.O. Alpine, mucho más liviano.
-* La selección de las instancias implementadas en el despliegue que en algunas ocasiones realizaban uso de CPU con núcleo compartido, lo que podría reducir la capacidad de procesamiento.
+* El despliegue y ejecución de las pruebas en esta ocasión se realizó sobre máquinas virtuales con S.O. Debian, a diferencia de la implementación local que se realizó desde contenedores con S.O. Alpine, el cual es mucho más liviano.
+* La selección de las instancias implementadas (E2 - Small) en el despliegue con 2 V-CPU, una de ellas con núcleo compartido, podría reducir la capacidad de procesamiento. 
 * Se añadió tiempo de latencia a la carga de imágenes desde la aplicación dado que se implementó un fileServer.
 * 
 
