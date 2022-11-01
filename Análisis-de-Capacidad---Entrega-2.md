@@ -27,8 +27,14 @@
 
 ## Consideraciones necesarias para escalar las aplicaciones para que soporte miles de usuarios
 
-Con el objetivo de que la aplicación soporte una gran cantidad de usuarios el equipo identifica los siguientes puntos que pueden ser claves y deberían ser evaluados en futuras implementaciones:
+Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el equipo identifica los siguientes puntos que pueden ser claves para cumplir esta meta y deberían ser evaluados en futuras implementaciones:
 
-* 
+* El uso de contenedores facilitaría el despliegue de las aplicaciones, su portabilidad y su escalamiento horizontal. Esto permitiría manejar de manera más eficiente los recursos.
+
+* En el componente asíncrono encargado de las tareas de conversión, el uso de más hilos de ejecución permitiría mayor cantidad de archivos procesados.
+
+* El cambio del método pub/sub a una cola de mensajes, permitiría lograr el escalamiento horizontal que queremos implementar con los contenedores.
+
+* El uso de sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos.
 
 ## Limitaciones del despliegue
