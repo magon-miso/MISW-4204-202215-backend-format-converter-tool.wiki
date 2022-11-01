@@ -1,5 +1,3 @@
-# Arquitectura
-
 ### Descripción general de la arquitectura
 Como arquitectura de la aplicación se tiene un API REST que recibe las solicitudes desde un cliente, que en este caso de pruebas será JMeter. El API REST se encarga de la autenticación de usuarios y de ejecutar las solicitudes no relacionadas a la conversión de los archivos.
 
