@@ -1,12 +1,14 @@
-## Escenario 1 - Monitoreo Recursos
 
-**Resultados de las pruebas:**
+
+## Escenario 1 - Resultados de las pruebas
 
 <img width="521" alt="image" src="https://user-images.githubusercontent.com/98893623/199155116-1eff634c-d860-49ea-b9c0-05b158e74cf6.png">
 
 <img width="658" alt="image" src="https://user-images.githubusercontent.com/98893623/199155025-1bff7db3-a7d5-436d-b13d-3ed2dbf98dc1.png">
 
 <img width="496" alt="image" src="https://user-images.githubusercontent.com/98893623/199154811-8332fefc-a4c5-4e63-9fc0-743a23e3a63e.png">
+
+## Escenario 1 - Monitoreo Recursos
 
 ### 60 Threads en 60 segs - 1 request/seg: CPU se mantiene por debajo del 20%, memoria estable entre 22% y 24% en las 3 iteraciones.
 ![webserver-escenario1-01-60-60](https://user-images.githubusercontent.com/98719877/199150829-bcb439ae-8cac-4514-8baa-aa035e17678e.png)
@@ -26,15 +28,16 @@
 ### 360 Threads en 60 segs - 1 request/seg: CPU oscila entre el 80% y 105%, memoria estable entre 22% y 24% en las 3 iteraciones.
 ![webserver-escenario1-06-360-60](https://user-images.githubusercontent.com/98719877/199150869-9f1eae0b-d6b4-446f-a548-8da487d08c89.png)
 
-## Escenario 2 - Monitoreo Recursos
 
-**Resultados de las pruebas:**
+## Escenario 2 - Resultados de las pruebas
 
 <img width="610" alt="image" src="https://user-images.githubusercontent.com/98893623/199155151-857b8d56-fa11-4c46-89e1-5346a2007a05.png">
 
 <img width="784" alt="image" src="https://user-images.githubusercontent.com/98893623/199154940-a4defd47-fb17-4780-a871-81e2effcc411.png">
 
 <img width="784" alt="image" src="https://user-images.githubusercontent.com/98893623/199154872-2f12e2ec-f2ba-47e7-ba80-df85395c0fe1.png">
+
+## Escenario 2 - Monitoreo Recursos
 
 ### 60 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 2:15 mientras procesa 60 archivos, memoria estable por debajo del 20% en las 3 iteraciones.
 ![worker-escenario2-01-60-60](https://user-images.githubusercontent.com/98719877/199150878-5ea27139-a8b5-44ae-8530-a8c8d5d80b3a.png)
