@@ -217,5 +217,4 @@ Para el análisis de los resultados se tienen establecidas las siguientes métri
 
 ### Riesgos
 
-* Los contenedores que se ejecutan consumen los recursos de la máquina host, que pueden llegar a su máximo y afectar el desempeño de los contenedores
 * La variabilidad en el tamaño de los archivos utilizados puede representar un riesgo en la consistencia de los resultados obtenidos, sin embargo consideramos importante tener en cuenta la variabilidad de los datos.
