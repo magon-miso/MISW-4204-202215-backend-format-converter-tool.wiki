@@ -2,9 +2,11 @@
 
 ## Escenario 1 - Resultados de las pruebas
 
-<img width="521" alt="image" src="https://user-images.githubusercontent.com/98893623/199155116-1eff634c-d860-49ea-b9c0-05b158e74cf6.png">
+<img width="517" alt="image" src="https://user-images.githubusercontent.com/98893623/199156734-78eea949-4989-4df7-982b-fc294f267fd4.png">
 
-<img width="658" alt="image" src="https://user-images.githubusercontent.com/98893623/199155025-1bff7db3-a7d5-436d-b13d-3ed2dbf98dc1.png">
+
+<img width="652" alt="image" src="https://user-images.githubusercontent.com/98893623/199156686-e0520858-7e7a-458c-8fdc-ea7ded440f0d.png">
+
 
 <img width="496" alt="image" src="https://user-images.githubusercontent.com/98893623/199154811-8332fefc-a4c5-4e63-9fc0-743a23e3a63e.png">
 
