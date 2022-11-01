@@ -28,3 +28,10 @@ El despliegue de los componentes se hace usando instancias de Compute Engine, ca
 ### Modelo de despliegue
 
 ![Entrega2](https://user-images.githubusercontent.com/99229818/198915081-eeaf593b-4862-41cc-acba-701a39e2719b.PNG)
+
+# Conclusiones
+
+
+# Consideraciones
+
+
