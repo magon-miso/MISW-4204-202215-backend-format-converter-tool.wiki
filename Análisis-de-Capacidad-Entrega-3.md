@@ -17,7 +17,12 @@ CPU se mantiene por debajo del 20%, memoria estable entre 22% y 24% en las 3 ite
 
 ### 120 threads en 60 segs, durante 3 minutos - 2 request/seg
 
-CPU oscila entre el 30% y 40%, memoria estable entre 22% y 24% en las 3 iteraciones. 
+El servidor web escala a 3 instancias desde la primera iteración, llegando al 125% de CPU de la primera instancia mientras inicias las otras dos instancias, lo que se refleja en el tiempo de respuesta promedio de la primera iteración de la prueba. Durante la segunda y tercera iteración, alcanza un 50% promedio de uso de CPU por cada instancia, muy probablemente porque las 3 instancias ya se encontraban en ejecución. La imagen evidencia una sola instancia al iniciar la primera iteración, auto-escalamiento a 3 instancias durante las 3 iteraciones y nuevamente 1 instancia al final de la prueba.
+
+![02-webserver-group-120-60-3-monitoring1](https://user-images.githubusercontent.com/98719877/201759397-1e9d1b06-8d25-472c-8ee5-d8d3da9f36b5.png)
+
+![02-webserver-group-120-60-3-monitoring2](https://user-images.githubusercontent.com/98719877/201759401-a5c7313a-0aa2-4df7-bc43-a557587cf1bd.png)
+
 
 ![webserver-escenario1-02-120-60](https://user-images.githubusercontent.com/98719877/199150844-1c46bff1-7912-42b6-9f46-0cd548438454.png)
 
@@ -26,6 +31,8 @@ CPU oscila entre el 30% y 40%, memoria estable entre 22% y 24% en las 3 iteracio
 El servidor web escala a 3 instancias desde la primera iteración, llegando al 100% de la CPU de cada instancia. Durante la segunda y tercera iteración de la prueba, solo alcanza un 70% promedio de uso de CPU por cada instancia, muy probablemente porque las 3 instancias ya se encontraban en ejecución. La imagen evidencia una sola instancia al iniciar la primera iteración, auto-escalamiento a 3 instancias durante las 3 iteraciones y nuevamente 1 instancia al final de las mismas.
 
 ![01-webserver-group-180-60-3-monitoring1](https://user-images.githubusercontent.com/98719877/201754464-d439c3fc-27d9-44db-b18e-b12e5835d709.png)
+
+![01-webserver-group-180-60-3-monitoring2](https://user-images.githubusercontent.com/98719877/201759027-d512b53a-9b7b-4d70-9b17-153e5e6506ea.png)
 
 ## Escenario 2 - Resultados de las pruebas
 
