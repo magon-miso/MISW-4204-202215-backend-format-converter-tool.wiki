@@ -6,6 +6,8 @@
 En las iteraciones de cada prueba hacemos 3 loops en Jmeter consecutivos cada uno de 1 minuto y de acuerdo a la cantidad descrita en la columna _Numero de iteraciones por minuto_ de la siguiente tabla. 
 En la primera iteración de cada prueba las máquinas aún no han escalado, es decir solo se tiene una VM encendida en el grupo (MIG), en las siguientes iteraciones se envían las pruebas antes de que el balanceador des-escale y llegue de nuevo a una sola instancia.
 La alta latencia en las primeras iteraciones de cada prueba hace que el tiempo promedio de cada prueba aumente así como el porcentaje de error.
+
+
 Las hipótesis que tenemos respecto al alto porcentaje de error de las primeras iteraciones de cada prueba es que se deben a que: (1) la instancia que está encendida recibe mucho tráfico en poco tiempo y no alcanza a responder todos los requests, haciendo que algunos lleguen al time out y (2) que el balanceador de carga envía peticiones a instancias donde la aplicación aún está lista para responder.
 
 <img width="434" alt="image" src="https://user-images.githubusercontent.com/98893623/201766658-7db3f325-1f2a-4fa3-8783-fa449abbe019.png">
