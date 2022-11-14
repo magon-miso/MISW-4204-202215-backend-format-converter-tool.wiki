@@ -184,6 +184,16 @@ Las solicitudes relacionadas a tareas para conversión de archivos se persisten 
 
 El despliegue de los componentes se hace usando los servicios Compute Engine y Cloud SQL ofrecidos por GCP:
 
+
+* **Configuración plantilla de instancia:** Se creó un grupo de instancias donde su imagen base es el web server, la configuración que se propuso para este componente es la siguiente:
+
+![Configuración escala automática](https://user-images.githubusercontent.com/99229818/201755084-7be53fff-b5e0-47a1-94e1-e4b1ed95e0c9.png)
+
+Se estableció una instancia por defecto para atender las peticiones y una métrica del 60% de CPU para disparar el escalado, se puede escalar hasta tres instancias
+
+
+
+
 * **web-converter:**  Contiene la API REST implementada en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro.
 
 * **worker:** Contiene el componente de conversión implementado en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro. Ejecutado sobre Guicorn (configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes).
