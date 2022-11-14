@@ -9,13 +9,22 @@
 
 ## Escenario 1 - Monitoreo Recursos
 
-### 60 Threads en 60 segs - 1 request/seg: CPU se mantiene por debajo del 20%, memoria estable entre 22% y 24% en las 3 iteraciones.
+### 60 threads en 60 segs, durante 3 minutos - 1 request/seg
+
+CPU se mantiene por debajo del 20%, memoria estable entre 22% y 24% en las 3 iteraciones.
+
 ![webserver-escenario1-01-60-60](https://user-images.githubusercontent.com/98719877/199150829-bcb439ae-8cac-4514-8baa-aa035e17678e.png)
 
-### 120 Threads en 60 segs - 2 request/seg: CPU oscila entre el 30% y 40%, memoria estable entre 22% y 24% en las 3 iteraciones. 
+### 120 threads en 60 segs, durante 3 minutos - 2 request/seg
+
+CPU oscila entre el 30% y 40%, memoria estable entre 22% y 24% en las 3 iteraciones. 
+
 ![webserver-escenario1-02-120-60](https://user-images.githubusercontent.com/98719877/199150844-1c46bff1-7912-42b6-9f46-0cd548438454.png)
 
-### 180 Threads en 60 segs - 3 request/seg: CPU oscila entre el 40% y 60%, memoria estable entre 22% y 24% en las 3 iteraciones.
+### 180 threads en 60 segs, durante 3 minutos - 3 request/seg
+
+El servidor web escala a 3 instancias desde la primera iteración, llegando al 100% de la CPU de cada instancia. Durante la segunda y tercera iteración de la prueba, solo alcanza un 70% promedio de uso de CPU por cada instancia, muy probablemente porque las 3 instancias ya se encontraban en ejecución..
+
 ![01-webserver-group-180-60-3-monitoring1](https://user-images.githubusercontent.com/98719877/201754464-d439c3fc-27d9-44db-b18e-b12e5835d709.png)
 
 ## Escenario 2 - Resultados de las pruebas
