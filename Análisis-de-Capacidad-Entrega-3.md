@@ -66,20 +66,21 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 
 ## Comparación de los resultados
-Al validar las pruebas de carga se evidencia que para esta segunda entrega con implementación en la nube la cantidad de archivos procesados es menor a los resultados presentados en la primera entrega (22 vs 35) y adicionalmente los request por minuto también disminuyeron de aproximadamente 900 a 360.
+Al validar las pruebas de carga se evidencia que para esta tercera entrega con implementación de auto escalabilidad de la capa web en la nube utilizando balanceador de carga y un grupo de instancias adminsitrado, los requests por minuto disminuyeron aproximadamente de 360 RPM a 180 RPM y la cantidad de archivos procesados antes de 10 minutos disminuyeron de 22 a 16.
 
-Lo anterior puede obedecer a los siguientes supuestos:  
+Consideramos que lo anterior se puede deber a:
+
 * El despliegue y ejecución de las pruebas en esta ocasión se realizó sobre máquinas virtuales con S.O. Debian, a diferencia de la implementación local que se realizó desde contenedores con S.O. Alpine, el cual es mucho más liviano.
-* La selección de las instancias implementadas (E2 - Small) en el despliegue con 2 V-CPU, una de ellas con núcleo compartido, podría reducir la capacidad de procesamiento. 
-* Se añadió tiempo de latencia a la carga de imágenes desde la aplicación dado que se implementó un fileServer.
-* 
+* Se añadió tiempo de latencia a la carga de imágenes desde el API dado que la implementación de buckets de Cloud Storage adicionó 400ms de upload/download apróximadamente.
 
 
 ## Consideraciones necesarias para escalar las aplicaciones para que soporte miles de usuarios
 
 Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el equipo identifica los siguientes puntos que pueden ser claves para cumplir esta meta y deberían ser evaluados en futuras implementaciones:
 
-* El uso de contenedores facilitaría el despliegue de las aplicaciones, su portabilidad y su escalamiento horizontal. Esto permitiría manejar de manera más eficiente los recursos.
+* El uso de contenedores facilitaría el despliegue de las aplicaciones, su portabilidad y su escalamiento horizontal. Esto permitiría manejar de manera más eficiente los recursos y adicionalmente disminuir el tiempo de de arranque de las instancias del grupo administrado para el auto-escalamiento.
+
+* Separar del API la carga del archivo al bucket a una tarea asíncrona, aprovechando la cola Redis, con el objetivo de disminuir el tiempo de respuesta promedio.
 
 * En el componente asíncrono encargado de las tareas de conversión, el uso de más hilos de ejecución permitiría mayor cantidad de archivos procesados en paralelo.
 
@@ -97,4 +98,3 @@ Las limitaciones que evidenció el equipo y que son puntos de mejora para siguie
 
 * El uso de máquinas virtuales agregó complejidad al despliegue, ya que para correr las aplicaciones había que instalar todas las dependencias necesarias para ejecutarla correctamente y si se creaba una nueva máquina virtual se debía repetir el mismo proceso.
 
-* Al principio se intentó usar Docker en una máquina virtual, pero la conexión con la instancia de NFS no pudo ser obtenida dentro del contenedor que alojaba la aplicación. 
