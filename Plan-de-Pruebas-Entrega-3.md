@@ -28,7 +28,7 @@ Se escogen estas métricas porque se alinean con lo que puede ser una experienci
 
 ### Criterios de aceptación
 
-Para los componente _web-server_, _converter_ y _fileserver_ se crearon 3 máquinas virtuales de GCP (Compute Engine), cada una con las siguientes características:
+Para los componente _web-server_ y _converter_ se crearon 2 máquinas virtuales de GCP (Compute Engine), cada una con las siguientes características:
 
 | Característica    | Valor       | 
 |-------------------|-------------|
@@ -227,5 +227,5 @@ Para el análisis de los resultados se tienen establecidas las siguientes métri
 
 * Potencial latencia introducida por el file server y/o la base de datos postgresql en modo development.
 
-* Integración file server desde los contenedores.
+* Dificultades en la integración con Cloud Storage de Google 
 
