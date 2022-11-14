@@ -1,6 +1,8 @@
 
 ## Escenario 1 - Resultados de las pruebas
 
+<img width="517" alt="image" src="https://user-images.githubusercontent.com/98893623/201790593-3d1abd00-2f2c-4539-984b-4ec1aed47226.png">
+
 <img width="543" alt="image" src="https://user-images.githubusercontent.com/98893623/201765782-ddddb529-266f-4f1e-8db7-96b8e7ca6d9b.png">
 
 En las iteraciones de cada prueba hacemos 3 loops en Jmeter consecutivos cada uno de 1 minuto y de acuerdo a la cantidad descrita en la columna _Numero de iteraciones por minuto_ de la siguiente tabla. 
