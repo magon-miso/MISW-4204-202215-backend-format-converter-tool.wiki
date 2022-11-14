@@ -71,6 +71,7 @@ Al validar las pruebas de carga se evidencia que para esta tercera entrega con i
 Consideramos que lo anterior se puede deber a:
 
 * El despliegue y ejecución de las pruebas en esta ocasión se realizó sobre máquinas virtuales con S.O. Debian, a diferencia de la implementación local que se realizó desde contenedores con S.O. Alpine, el cual es mucho más liviano.
+
 * Se añadió tiempo de latencia a la carga de imágenes desde el API dado que la implementación de buckets de Cloud Storage adicionó 400ms de upload/download apróximadamente.
 
 
