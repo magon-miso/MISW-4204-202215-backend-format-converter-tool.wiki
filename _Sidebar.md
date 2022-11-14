@@ -16,7 +16,9 @@
 
 ---------
 #### Entrega 3 - Escalabilidad en la Capa Web
+* [Video sustentación]()
 * [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura3)
+* [Plan de pruebas]()
 * [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad3)
 
 ---------
