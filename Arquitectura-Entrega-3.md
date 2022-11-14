@@ -5,11 +5,16 @@ Las solicitudes relacionadas a tareas para conversión de archivos se persisten 
 
 El despliegue de los componentes se hace usando instancias de Compute Engine, cada una con una tarea específica:
 
-* web-converter: Contiene la API REST
-* worker: Contiene los diferentes métodos de conversiónd de archivos de audio
-* file-storage: Instancia encargada del almacenamiento de los archivos para poder ser compartidos entre máquinas virtuales
-* redis-converter: Contiene la instancia de Redis
+* web-converter: instancia que contiene el API REST y se utiliza como template para el grupo de instancias que implementa el auto escalamiento a partir de las políticas definidas en el balanceador de carga
+* redis-converter: Contiene la instancia de Redis que se utiliza como message broker de tareas de conversión entre el API y el worker
+* worker: Contiene los diferentes métodos de conversión de archivos de audio
 * jmeter: Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés
+
+Adicionalmente, la solución utiliza los siguientes servicios GCP:
+
+* Load Balancer: permite auto escalar el API Rest, utilizando el template del web-converter, basado en políticas de uso de CPU
+* Cloud SQL: base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión
+* Cloud Storage: almacenamiento de los archivos de audio para poder ser compartidos entre las instancias web y el worker
 
 ### Modelo de contexto
 
