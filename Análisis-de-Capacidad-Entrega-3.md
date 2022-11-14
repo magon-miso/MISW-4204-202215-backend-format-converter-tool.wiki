@@ -19,9 +19,11 @@ Las hipótesis que tenemos respecto al alto porcentaje de error de las primeras 
 
 ### 60 threads en 60 segs, durante 3 minutos - 1 request/seg
 
-CPU se mantiene por debajo del 20%, memoria estable entre 22% y 24% en las 3 iteraciones.
+El servidor web escala a 3 instancias desde la primera iteración, llegando al 105% de CPU de la primera instancia, sin embargo se toma cerca de 1 minuto mientras inicia las otras dos instancias y un minuto mas en tener las 3 instancias arriba, lo que se refleja en el tiempo de respuesta promedio de la primera iteración de la prueba. Durante la segunda y tercera iteración, alcanza un 30% promedio de uso de CPU por cada instancia, probablemente porque las 3 instancias ya se encontraban en ejecución.
 
-![webserver-escenario1-01-60-60](https://user-images.githubusercontent.com/98719877/199150829-bcb439ae-8cac-4514-8baa-aa035e17678e.png)
+![03-webserver-group-60-60-3-monitoring1](https://user-images.githubusercontent.com/98719877/201770190-99317a84-6cfc-4064-8d9f-49357ecbca73.png)
+
+![03-webserver-group-60-60-3-monitoring2](https://user-images.githubusercontent.com/98719877/201770208-afaac9fc-94d1-4467-b937-a29b14d167c2.png)
 
 ### 120 threads en 60 segs, durante 3 minutos - 2 request/seg
 
