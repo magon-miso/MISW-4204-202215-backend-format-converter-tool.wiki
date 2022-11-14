@@ -5,16 +5,21 @@ Las solicitudes relacionadas a tareas para conversión de archivos se persisten 
 
 El despliegue de los componentes se hace usando instancias de Compute Engine, cada una con una tarea específica:
 
-* web-converter: instancia que contiene el API REST y se utiliza como template para el grupo de instancias que implementa el auto escalamiento a partir de las políticas definidas en el balanceador de carga
-* redis-converter: Contiene la instancia de Redis que se utiliza como message broker de tareas de conversión entre el API y el worker
-* worker: Contiene los diferentes métodos de conversión de archivos de audio
-* jmeter: Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés
+| Instance        | Descripción | 
+|-----------------|-------------|
+| web-converter   | Instancia del API REST que se utiliza como template para el grupo de instancias que implementa el auto escalamiento |
+| redis-converter | Instancia Redis que se utiliza como message broker de tareas de conversión entre el API y el worker |
+| worker          | Instancia que ejecuta el procesamiento de conversión de archivos de audio solicitados por el API  através de Redis |
+| jmeter          | Instancia JMeter para ejecutar las pruebas de carga/estrés directamente dentro del ambiente de GCP |
 
 Adicionalmente, la solución utiliza los siguientes servicios GCP:
 
-* Load Balancer: permite auto escalar el API Rest, utilizando el template del web-converter, basado en políticas de uso de CPU
-* Cloud SQL: base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión
-* Cloud Storage: almacenamiento de los archivos de audio para poder ser compartidos entre las instancias web y el worker
+| Servicio       | Descripción | 
+|----------------|-------------|
+| Load Balancer  | permite auto escalar el API Rest, utilizando el template del web-converter, basado en políticas de uso de CPU |
+| Cloud SQL      | base de datos PostgreSQL para el almacenamiento estructurado de usuarios y taDescripción reas de conversión |
+| Cloud Storage  | almacenamiento de los archivos de audio para poder ser compartidos entre las instancias web y el worker |
+
 
 ### Modelo de contexto
 
