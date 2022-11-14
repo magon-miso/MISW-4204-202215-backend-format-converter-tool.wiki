@@ -198,7 +198,7 @@ Se estableció una instancia por defecto para atender las peticiones y una métr
 
 * **worker:** Contiene el componente de conversión implementado en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro. Ejecutado sobre Guicorn (configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes).
 
-* **fileserver-converter:**  Contiene un servidor de NFS que comparte la carpeta audio tanto para la API REST como para el componente Converter. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro.
+* **Bucket:**  grupo de contenedores de almacenamiento tipo estándar ubicado en la región las Vegas.
 
 * **db-converter:** Contiene la base de datos de Postgres. Corre sobre una instancia del servicio Cloud SQL de GCP.
 
