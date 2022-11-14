@@ -33,7 +33,8 @@ Adicionalmente, la solución utiliza los siguientes servicios GCP:
 
 ![Componentes](https://user-images.githubusercontent.com/99229818/198923020-683e93d6-1dfd-408d-ad2e-7ff8c3560be1.PNG)
 
-### Modelo de despliegue
+### Diagrama de despliegue
 
-![Entrega2](https://user-images.githubusercontent.com/99229818/198915081-eeaf593b-4862-41cc-acba-701a39e2719b.PNG)
+![Despliegue](https://user-images.githubusercontent.com/98719877/201708852-343b048f-cc2a-4b42-b2ba-232c6361c879.png)
+
 
