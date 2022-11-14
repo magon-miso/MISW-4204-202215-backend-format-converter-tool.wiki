@@ -68,7 +68,7 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 
 ## Comparación de los resultados
-Al validar las pruebas de carga se evidencia que para esta tercera entrega con implementación de auto escalabilidad de la capa web en la nube utilizando balanceador de carga y un grupo de instancias adminsitrado, los requests por minuto disminuyeron aproximadamente de 360 RPM a 180 RPM y la cantidad de archivos procesados antes de 10 minutos disminuyeron de 22 a 16.
+Al validar las pruebas de carga se evidencia que para esta tercera entrega con implementación de auto escalabilidad de la capa web en la nube utilizando balanceador de carga y un grupo de instancias adminsitrado, los requests por minuto disminuyeron aproximadamente de 360 RPM a 120 RPM y la cantidad de archivos procesados antes de 10 minutos disminuyeron de 22 a 16.
 
 Consideramos que lo anterior se puede deber a:
 
@@ -99,5 +99,4 @@ Las limitaciones que evidenció el equipo y que son puntos de mejora para siguie
 
 * El no manejo de las excepciones por parte del proceso worker impactó algunas pruebas deteniendo el procesamiento y el servicio en si mismo.
 
-* El uso de máquinas virtuales agregó complejidad al despliegue, ya que para correr las aplicaciones había que instalar todas las dependencias necesarias para ejecutarla correctamente y si se creaba una nueva máquina virtual se debía repetir el mismo proceso.
-
+* El uso de máquinas virtuales agregó complejidad al despliegue, ya que para correr las aplicaciones había que instalar todas las dependencias necesarias para ejecutarla correctamente y si se creaba una nueva máquina virtual se debía repetir el mismo proceso. Además, los procesos de inicio de un sistema operativo como Debian aumenta el tiempo de encendido de la aplicación, esto no permite atender las peticiones en el momento que se requiere, sobrecargando una instancia y generando errores.
