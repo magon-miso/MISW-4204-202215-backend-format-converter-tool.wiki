@@ -23,7 +23,7 @@ CPU oscila entre el 30% y 40%, memoria estable entre 22% y 24% en las 3 iteracio
 
 ### 180 threads en 60 segs, durante 3 minutos - 3 request/seg
 
-El servidor web escala a 3 instancias desde la primera iteración, llegando al 100% de la CPU de cada instancia. Durante la segunda y tercera iteración de la prueba, solo alcanza un 70% promedio de uso de CPU por cada instancia, muy probablemente porque las 3 instancias ya se encontraban en ejecución..
+El servidor web escala a 3 instancias desde la primera iteración, llegando al 100% de la CPU de cada instancia. Durante la segunda y tercera iteración de la prueba, solo alcanza un 70% promedio de uso de CPU por cada instancia, muy probablemente porque las 3 instancias ya se encontraban en ejecución. La imagen evidencia una sola instancia al iniciar la primera iteración, auto-escalamiento a 3 instancias durante las 3 iteraciones y nuevamente 1 instancia al final de las mismas.
 
 ![01-webserver-group-180-60-3-monitoring1](https://user-images.githubusercontent.com/98719877/201754464-d439c3fc-27d9-44db-b18e-b12e5835d709.png)
 
