@@ -198,7 +198,7 @@ Se estableció una instancia por defecto para atender las peticiones y una métr
 
 * **worker:** Contiene el componente de conversión implementado en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro. Ejecutado sobre Guicorn (configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes).
 
-* **Bucket:**  grupo de contenedores de almacenamiento tipo estándar ubicado en la región las Vegas.
+* **Bucket:**  grupo de contenedores de almacenamiento tipo estándar ubicado en la región las Vegas. Corre sobre una instancia del servicio de Cloud Storage de GCP.
 
 * **db-converter:** Contiene la base de datos de Postgres. Corre sobre una instancia del servicio Cloud SQL de GCP.
 
@@ -225,7 +225,7 @@ Para el análisis de los resultados se tienen establecidas las siguientes métri
 
 * La variabilidad en el tamaño de los archivos utilizados puede representar un riesgo en la consistencia de los resultados obtenidos, sin embargo consideramos importante tener en cuenta la variabilidad de los datos.
 
-* Potencial latencia introducida por el file server y/o la base de datos postgresql en modo development.
+* Potencial latencia introducida por transferencia de archivos entre disco local/bucket - bucket/disco local/bucket y/o la base de datos postgresql en modo development.
 
 * Dificultades en la integración con Cloud Storage de Google 
 
