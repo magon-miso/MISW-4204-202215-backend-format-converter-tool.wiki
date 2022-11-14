@@ -41,19 +41,20 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 <img width="784" alt="image" src="https://user-images.githubusercontent.com/98893623/199154872-2f12e2ec-f2ba-47e7-ba80-df85395c0fe1.png">
 
+
 ## Escenario 2 - Monitoreo Recursos
 
 ### 60 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 2:15 mientras procesa 60 archivos, memoria estable por debajo del 20% en las 3 iteraciones.
+
 ![worker-escenario2-01-60-60](https://user-images.githubusercontent.com/98719877/199150878-5ea27139-a8b5-44ae-8530-a8c8d5d80b3a.png)
 
 ### 120 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 5:25 mientras procesa 120 archivos, memoria estable por debajo del 20% en las 3 iteraciones. 
+
 ![worker-escenario2-02-120-60](https://user-images.githubusercontent.com/98719877/199150954-7f46d3ce-7ceb-436f-9948-e8b24f7d5d99.png)
 
 ### 180 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 8:37 mientras procesa 180 archivos, memoria estable entre 22% y 24% en las 3 iteraciones.
-![worker-escenario2-03-180-60](https://user-images.githubusercontent.com/98719877/199150969-96aa583c-8f28-4565-8484-16976d4d0a64.png)
 
-### 240 Threads en 60 segs - 1 request/seg: CPU se mantiene al 100% durante 12:07 mientras procesa 240 archivos, memoria estable entre 22% y 24% en las 3 iteraciones
-![worker-escenario2-04-240-60](https://user-images.githubusercontent.com/98719877/199150984-a6a34eac-a908-4958-8827-70f71b2342e9.png)
+![worker-escenario2-03-180-60](https://user-images.githubusercontent.com/98719877/199150969-96aa583c-8f28-4565-8484-16976d4d0a64.png)
 
 
 ## Comparación de los resultados
