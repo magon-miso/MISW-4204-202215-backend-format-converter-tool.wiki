@@ -19,7 +19,7 @@
 * [Video sustentación]()
 * [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura-Entrega-3)
 * [Plan de pruebas]()
-* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad3)
+* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/An%C3%A1lisis-de-Capacidad-Entrega-3)
 
 ---------
 #### Entrega 4 - Escalabilidad en el Backend
