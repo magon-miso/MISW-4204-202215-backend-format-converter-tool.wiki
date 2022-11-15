@@ -51,34 +51,36 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 <img width="582" alt="image" src="https://user-images.githubusercontent.com/98893623/201798529-81870d05-84ce-4e3d-9bfe-8b9a0acd9aa6.png">
 
-![11-bucket](https://user-images.githubusercontent.com/98719877/201798999-849560c4-0288-43a7-9e5d-4f5869bd32f2.png)
+
 
 ## Escenario 2 - Monitoreo Recursos
 
 ### 60 Threads en 60 segs - 1 request/seg: 
 
-CPU se mantiene al 100% durante 2:15 mientras procesa 60 archivos, memoria estable por debajo del 20% en las 3 iteraciones.
+CPU presenta consumo inferior al 100% (Aproximadamente 80% de utilización) durante 3:18 mientras procesa 60 archivos, en cuanto a consumo de memoria se observa una utilización aproximada del 21% o 22% en las 2 iteraciones.
 
 ![04-worker-60-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797324-b4c72df1-ec43-4674-aa4c-2093567b1dc1.png)
 
 ### 120 Threads en 60 segs - 1 request/seg: 
 
-CPU se mantiene al 100% durante 5:25 mientras procesa 120 archivos, memoria estable por debajo del 20% en las 3 iteraciones. 
+CPU continua con una utilización inferior al 100% durante 7:27 mientras procesa 120 archivos, memoria estable por debajo del 22% en las 2 iteraciones. 
 
 ![05-worker-120-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797339-03cbbca2-a026-4ee3-a87a-d089c55dde08.png)
 
 ### 150 Threads en 60 segs - 1 request/seg: 
 
-CPU se mantiene al 100% durante 8:37 mientras procesa 180 archivos, memoria estable entre 22% y 24% en las 3 iteraciones.
+CPU continua su utilización por debajo del 100% durante 9:35 mientras procesa 180 archivos, memoria estable entre 22% y 24% en las 2 iteraciones.
 
 ![06-worker-150-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201798919-9b0cc31e-fd23-4d9e-ab65-1381a0a9bd52.png)
 
 ### 180 Threads en 60 segs - 1 request/seg: 
 
-CPU se mantiene al 100% durante 12:07 mientras procesa 240 archivos, memoria estable entre 22% y 24% en las 3 iteraciones
+CPU se mantiene por debajo del 100% durante 11:41 mientras procesa 180 archivos, memoria estable entre 22% y 24% en las 2 iteraciones
 
 ![07-worker-180-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797284-9260eef8-28ea-4d98-9685-78c6e44d5914.png)
 
+## Evidencia de carga de archivos:
+![11-bucket](https://user-images.githubusercontent.com/98719877/201798999-849560c4-0288-43a7-9e5d-4f5869bd32f2.png)
 
 ## Comparación de los resultados
 Al validar las pruebas de carga se evidencia que para esta tercera entrega con implementación de auto escalabilidad de la capa web en la nube utilizando balanceador de carga y un grupo de instancias adminsitrado, los requests por minuto disminuyeron aproximadamente de 360 RPM a 120 RPM y la cantidad de archivos procesados antes de 10 minutos disminuyeron de 22 a 16.
