@@ -63,19 +63,19 @@ CPU presenta consumo inferior al 100% (Aproximadamente 80% de utilización) dura
 
 ### 120 Threads en 60 segs - 1 request/seg: 
 
-CPU continua con una utilización inferior al 100% durante 7:27 mientras procesa 120 archivos, memoria estable por debajo del 22% en las 2 iteraciones. 
+CPU continua con una utilización inferior al 100% durante 7:27 mientras procesa 120 archivos, memoria estable, se observa un pico que no supera el 25% manteniendose por encima del 22% en las 2 iteraciones. 
 
 ![05-worker-120-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797339-03cbbca2-a026-4ee3-a87a-d089c55dde08.png)
 
 ### 150 Threads en 60 segs - 1 request/seg: 
 
-CPU continua su utilización por debajo del 100% durante 9:35 mientras procesa 180 archivos, memoria estable entre 22% y 24% en las 2 iteraciones.
+CPU continua su utilización por debajo del 100% durante 9:35 mientras procesa 180 archivos, memoria estable entre 22% en las 2 iteraciones.
 
 ![06-worker-150-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201798919-9b0cc31e-fd23-4d9e-ab65-1381a0a9bd52.png)
 
 ### 180 Threads en 60 segs - 1 request/seg: 
 
-CPU se mantiene por debajo del 100% durante 11:41 mientras procesa 180 archivos, memoria estable entre 22% en las 2 iteraciones
+CPU se mantiene por debajo del 100% durante 11:41 mientras procesa 180 archivos, memoria estable entre 23% en las 2 iteraciones
 
 ![07-worker-180-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797284-9260eef8-28ea-4d98-9685-78c6e44d5914.png)
 
