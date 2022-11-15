@@ -47,10 +47,11 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 ## Escenario 2 - Resultados de las pruebas
 
-
 <img width="613" alt="image" src="https://user-images.githubusercontent.com/98893623/201798464-da465f9f-d0c6-4a84-8ca8-b8d94ae77bce.png">
+
 <img width="582" alt="image" src="https://user-images.githubusercontent.com/98893623/201798529-81870d05-84ce-4e3d-9bfe-8b9a0acd9aa6.png">
 
+![11-bucket](https://user-images.githubusercontent.com/98719877/201798999-849560c4-0288-43a7-9e5d-4f5869bd32f2.png)
 
 ## Escenario 2 - Monitoreo Recursos
 
@@ -70,7 +71,7 @@ CPU se mantiene al 100% durante 5:25 mientras procesa 120 archivos, memoria esta
 
 CPU se mantiene al 100% durante 8:37 mientras procesa 180 archivos, memoria estable entre 22% y 24% en las 3 iteraciones.
 
-...
+![06-worker-150-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201798919-9b0cc31e-fd23-4d9e-ab65-1381a0a9bd52.png)
 
 ### 180 Threads en 60 segs - 1 request/seg: 
 
