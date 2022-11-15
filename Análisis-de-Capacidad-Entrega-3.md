@@ -47,11 +47,10 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 ## Escenario 2 - Resultados de las pruebas
 
-<img width="610" alt="image" src="https://user-images.githubusercontent.com/98893623/199155151-857b8d56-fa11-4c46-89e1-5346a2007a05.png">
 
-<img width="784" alt="image" src="https://user-images.githubusercontent.com/98893623/199154940-a4defd47-fb17-4780-a871-81e2effcc411.png">
+<img width="613" alt="image" src="https://user-images.githubusercontent.com/98893623/201798464-da465f9f-d0c6-4a84-8ca8-b8d94ae77bce.png">
+<img width="582" alt="image" src="https://user-images.githubusercontent.com/98893623/201798529-81870d05-84ce-4e3d-9bfe-8b9a0acd9aa6.png">
 
-<img width="784" alt="image" src="https://user-images.githubusercontent.com/98893623/199154872-2f12e2ec-f2ba-47e7-ba80-df85395c0fe1.png">
 
 ## Escenario 2 - Monitoreo Recursos
 
