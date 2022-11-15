@@ -44,6 +44,7 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 ![01-webserver-group-180-60-3-monitoring2](https://user-images.githubusercontent.com/98719877/201759027-d512b53a-9b7b-4d70-9b17-153e5e6506ea.png)
 
+
 ## Escenario 2 - Resultados de las pruebas
 
 <img width="610" alt="image" src="https://user-images.githubusercontent.com/98893623/199155151-857b8d56-fa11-4c46-89e1-5346a2007a05.png">
@@ -95,9 +96,11 @@ Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el 
 
 * El uso de contenedores facilitaría el despliegue de las aplicaciones, su portabilidad y su escalamiento horizontal. Esto permitiría manejar de manera más eficiente los recursos y adicionalmente disminuir el tiempo de de arranque de las instancias del grupo administrado para el auto-escalamiento.
 
+* En caso de ser necesario continuar implementando instancias Compute Engine, se recomienda la creación de instancias compute-optimized de la serie C2, esto tanto para el web server como para el worker.
+
 * Separar del API la carga del archivo al bucket a una tarea asíncrona, aprovechando la cola Redis, con el objetivo de disminuir el tiempo de respuesta promedio.
 
-* En el componente asíncrono encargado de las tareas de conversión, el uso de más hilos de ejecución permitiría mayor cantidad de archivos procesados en paralelo.
+* En el componente asíncrono encargado de las tareas de conversión, el uso de multi-threading permitiría mayor cantidad de archivos procesados en paralelo, aprovechando las vCPUs de la instancia.
 
 * El cambio del método pub/sub a una cola de mensajes, permitiría lograr el escalamiento horizontal que queremos implementar con los contenedores, evitando multi procesamiento de un mismo archivo.
 
