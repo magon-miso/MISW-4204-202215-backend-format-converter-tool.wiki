@@ -75,7 +75,7 @@ CPU continua su utilización por debajo del 100% durante 9:35 mientras procesa 1
 
 ### 180 Threads en 60 segs - 1 request/seg: 
 
-CPU se mantiene por debajo del 100% durante 11:41 mientras procesa 180 archivos, memoria estable entre 22% y 24% en las 2 iteraciones
+CPU se mantiene por debajo del 100% durante 11:41 mientras procesa 180 archivos, memoria estable entre 22% en las 2 iteraciones
 
 ![07-worker-180-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797284-9260eef8-28ea-4d98-9685-78c6e44d5914.png)
 
