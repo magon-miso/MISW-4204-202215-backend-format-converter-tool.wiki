@@ -57,25 +57,25 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 ### 60 Threads en 60 segs - 1 request/seg: 
 
-CPU presenta consumo inferior al 100% (Aproximadamente 80% de utilización) durante 3:18 mientras procesa 60 archivos, en cuanto a consumo de memoria se observa una utilización aproximada del 21% o 22% en las 2 iteraciones.
+CPU presenta consumo inferior al 100% (Aproximadamente 80% de utilización) durante 3:18 min. mientras procesa 60 archivos, en cuanto a consumo de memoria se observa una utilización aproximada del 21% o 22% en la iteración.
 
 ![04-worker-60-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797324-b4c72df1-ec43-4674-aa4c-2093567b1dc1.png)
 
 ### 120 Threads en 60 segs - 1 request/seg: 
 
-CPU continua con una utilización inferior al 100% durante 7:27 mientras procesa 120 archivos, memoria estable, se observa un pico que no supera el 25% manteniendose por encima del 22% en las 2 iteraciones. 
+CPU continua con una utilización inferior al 100% durante 7:27 min. mientras procesa 120 archivos, memoria estable, se observa un pico que no supera el 25% manteniéndose por encima del 22% en la iteración. 
 
 ![05-worker-120-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797339-03cbbca2-a026-4ee3-a87a-d089c55dde08.png)
 
 ### 150 Threads en 60 segs - 1 request/seg: 
 
-CPU continua su utilización por debajo del 100% durante 9:35 mientras procesa 180 archivos, memoria estable entre 22% en las 2 iteraciones.
+CPU continua su utilización por debajo del 100% durante 9:35 min. mientras procesa 150 archivos, memoria estable entre 22% en la iteración.
 
 ![06-worker-150-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201798919-9b0cc31e-fd23-4d9e-ab65-1381a0a9bd52.png)
 
 ### 180 Threads en 60 segs - 1 request/seg: 
 
-CPU se mantiene por debajo del 100% durante 11:41 mientras procesa 180 archivos, memoria estable entre 23% en las 2 iteraciones
+CPU se mantiene por debajo del 100% durante 11:41 min. mientras procesa 180 archivos, memoria estable entre 23% en la iteración.
 
 ![07-worker-180-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797284-9260eef8-28ea-4d98-9685-78c6e44d5914.png)
 
