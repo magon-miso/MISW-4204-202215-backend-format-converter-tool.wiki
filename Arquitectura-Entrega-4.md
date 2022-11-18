@@ -16,7 +16,7 @@ Para la integración de los compoenentes de la solución utilizan los siguientes
 
 | Servicio      | Descripción | 
 |---------------|-------------|
-| MIG           | servicio para auto-escalar las instancias del web-server y el worker basadas en las políticas de uso de CPU |
+| MIG           | servicio para auto-escalar las instancias del web-server y del worker, basado en políticas de uso de CPU |
 | Load Balancer | servicio para balancear cargas entre las instancias del web-server auto-escaladas |
 | Cloud SQL     | servicio de base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión |
 | Cloud Storage | servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker |
@@ -32,7 +32,7 @@ Para la integración de los compoenentes de la solución utilizan los siguientes
 
 ### Diagrama de componentes
 
-![Componentes](https://user-images.githubusercontent.com/98719877/201739838-64c0c99c-e73d-40a0-9262-27adf6c08ec3.png)
+![image](https://user-images.githubusercontent.com/98719877/202820328-e7116ab1-0d44-4295-a414-96e7e1392b68.png)
 
 ### Diagrama de despliegue
 
