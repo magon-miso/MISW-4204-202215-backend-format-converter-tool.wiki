@@ -1,8 +1,8 @@
 ### Descripción general de la arquitectura
 
-La aplicación de conversión de formato de archivos de audio esta conformada por un '''API REST''' que expone los servicios relacionados con la creación y autenticación de usuarios, además de la ejecución de tareas de conversión de archivos de audio (carga, descarga, lista tareas, detalle de tarea específica). Para ejecutar las tareas de conversión, el API carga el archivo a convertir a un bucket de '''Cloud Storage''', publica un mensaje a un topic de '''Cloud Pub/Sub''', registra la tarea en una base de datos PostgreSQL de '''Cloud SQL''' y finalmente responde el request con la información de la tarea.
+La aplicación de conversión de formato de archivos de audio esta conformada por un ```API REST``` que expone los servicios relacionados con la creación y autenticación de usuarios, además de la ejecución de tareas de conversión de archivos de audio (carga, descarga, lista tareas, detalle de tarea específica). Para ejecutar las tareas de conversión, el API carga el archivo a convertir a un bucket de ```Cloud Storage```, publica un mensaje a un topic de ```Cloud Pub/Sub```, registra la tarea en una base de datos PostgreSQL de ```Cloud SQL``` y finalmente responde el request con la información de la tarea.
 
-Para procesar la tarea de conversión, el componente '''Audio Converter / Worker''', el cual es un suscriber del tópico donde el API publica los mensajes de tareas, ejecuta los siguientes pasos: decodifica el mensaje, descarga el archivo del bucket, procesa el nuevo formato del archivo de audio utilizando la librería '''ffmpeg''', carga el archivo procesado al bucket y actualiza a '''processed''' el estado de la tarea en base de datos.
+Para procesar la tarea de conversión, el componente ```Audio Converter / Worker```, el cual es un suscriber del tópico donde el API publica los mensajes de tareas, ejecuta los siguientes pasos: decodifica el mensaje, descarga el archivo del bucket, procesa el nuevo formato del archivo de audio utilizando la librería ```ffmpeg```, carga el archivo procesado al bucket y actualiza el estado de la tarea en base de datos a ```processed```.
 
 El despliegue de los componentes se implementa en instancias de Compute Engine, cada una con una tarea específica:
 
@@ -16,7 +16,7 @@ Para la integración de los compoenentes de la solución utilizan los siguientes
 
 | Servicio      | Descripción | 
 |---------------|-------------|
-| MIG           | servicio para auto-escalar las instancias del web-server y del worker, basado en políticas de uso de CPU |
+| MIG           | servicio para auto-escalar las instancias del web-server y del worker, en alta disponibilidad (multi-zona), basado en políticas de uso de CPU |
 | Load Balancer | servicio para balancear cargas entre las instancias del web-server auto-escaladas |
 | Cloud SQL     | servicio de base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión |
 | Cloud Storage | servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker |
