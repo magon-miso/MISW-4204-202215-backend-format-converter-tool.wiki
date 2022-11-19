@@ -36,6 +36,4 @@ Para la integración de los compoenentes de la solución utilizan los siguientes
 
 ### Diagrama de despliegue
 
-![Despliegue](https://user-images.githubusercontent.com/98719877/201708852-343b048f-cc2a-4b42-b2ba-232c6361c879.png)
-
-
+![entrega4-escalamiento-backend-v1 1](https://user-images.githubusercontent.com/98719877/202824018-1b0c830d-99a5-4ed2-afce-c5aba7f40967.png)
