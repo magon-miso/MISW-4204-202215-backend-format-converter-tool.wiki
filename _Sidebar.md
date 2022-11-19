@@ -23,10 +23,10 @@
 
 ---------
 #### Entrega 4 - Escalabilidad en el Backend
-* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura4)
-* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad4)
+* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura-Entrega-4)
+* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad-Entrega-4)
 
 ---------
 #### Entrega 5 - Despliegue PaaS
-* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura5)
-* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad5)
+* [Arquitectura](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Arquitectura-Entrega-5)
+* [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad-Entrega-5)
