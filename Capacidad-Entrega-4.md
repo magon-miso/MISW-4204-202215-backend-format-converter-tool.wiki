@@ -37,6 +37,12 @@ Para las 3 iteraciones se evidencia que durante las pruebas de 480 RPM, la utili
 
 ## Escenario 2 - Resultados de las pruebas
 
+El mayor impacto de esta iteración de ve en el procesamiento asíncrono de archivos. Al compararlo con la entrega anterior se llegan a procesar hasta 5 veces más archivos por minuto, convirtiendo archivos en menos de 1 segundo en promedio en los mejores escenarios. 
+
+Sin embargo, el proceso de conversión dentro de las instancias se convirtió en un impedimento para seguir escalando, dado que era terminado en medio del procesamiento, dejando así archivos sin convertir.
+
+Las consideraciones y análisis de este comportamiento se encuentra en los apartados finales de este documento.
+
 <img width="610" alt="image" src="https://user-images.githubusercontent.com/98893623/203196642-45e437a6-3d8b-4637-8a5e-ff97a75e88fd.png">
 <img width="740" alt="image" src="https://user-images.githubusercontent.com/98893623/203196878-41fcbc55-a566-41cf-a947-69b4ffa6bb26.png">
 <img width="592" alt="image" src="https://user-images.githubusercontent.com/98893623/203197571-03fa9e83-e618-4512-b81a-76c1d3cce7a0.png">
