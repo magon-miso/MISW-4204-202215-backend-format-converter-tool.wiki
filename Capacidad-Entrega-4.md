@@ -1,9 +1,9 @@
 
 ## Escenario 1 - Resultados de las pruebas
 
-<img width="517" alt="image" src="https://user-images.githubusercontent.com/98893623/201790593-3d1abd00-2f2c-4539-984b-4ec1aed47226.png">
+<image>
 
-<img width="543" alt="image" src="https://user-images.githubusercontent.com/98893623/201765782-ddddb529-266f-4f1e-8db7-96b8e7ca6d9b.png">
+<image>
 
 En las iteraciones de cada prueba hacemos 3 loops en Jmeter consecutivos cada uno de 1 minuto y de acuerdo a la cantidad descrita en la columna _Numero de iteraciones por minuto_ de la siguiente tabla. 
 En la primera iteración de cada prueba las máquinas aún no han escalado, es decir solo se tiene una VM encendida en el grupo (MIG), en las siguientes iteraciones se envían las pruebas antes de que el balanceador des-escale y llegue de nuevo a una sola instancia.
@@ -96,15 +96,7 @@ Consideramos que lo anterior se puede deber a:
 
 Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el equipo identifica los siguientes puntos que pueden ser claves para cumplir esta meta y deberían ser evaluados en futuras implementaciones:
 
-* El uso de contenedores facilitaría el despliegue de las aplicaciones, su portabilidad y su escalamiento horizontal. Esto permitiría manejar de manera más eficiente los recursos y adicionalmente disminuir el tiempo de de arranque de las instancias del grupo administrado para el auto-escalamiento.
-
-* En caso de ser necesario continuar implementando instancias Compute Engine, se recomienda la creación de instancias compute-optimized de la serie C2, esto tanto para el web server como para el worker.
-
-* Separar del API la carga del archivo al bucket a una tarea asíncrona, aprovechando la cola Redis, con el objetivo de disminuir el tiempo de respuesta promedio.
-
-* En el componente asíncrono encargado de las tareas de conversión, el uso de multi-threading permitiría mayor cantidad de archivos procesados en paralelo, aprovechando las vCPUs de la instancia.
-
-* El cambio del método pub/sub a una cola de mensajes, permitiría lograr el escalamiento horizontal que queremos implementar con los contenedores, evitando multi procesamiento de un mismo archivo.
+* 
 
 * El uso de sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos.
 
