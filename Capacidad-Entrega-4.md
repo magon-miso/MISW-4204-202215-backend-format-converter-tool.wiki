@@ -106,7 +106,7 @@ Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el 
 
 * Aumentar el límite máximo del grupo de instancias administradas tanto para el seb-server como para el worker.
 
-* Optimizar el tiempo promedio del request separando a una tarea asincrona la carga del archivo original en Cloud Storage.
+* Optimizar el tiempo promedio del request separando a una tarea asincrona la carga del archivo original en Cloud Storage y una vez esté cargado se envíe el mensaje a la cola para ser procesado por el(los) worker(s).
 
 
 ## Limitaciones del despliegue
