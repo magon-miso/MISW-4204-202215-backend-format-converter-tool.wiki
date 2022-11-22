@@ -1,25 +1,18 @@
 
 ## Escenario 1 - Resultados de las pruebas
 
+Para cada prueba realizamos 3 iteraciones con el fin de tener datos que tengan una mayor validez, como se observa en la tabla de resultados de iteración por prueba. 
+
+En cada prueba realizada aumentamos 60 requests por minuto de forma lineal, observamos que la velocidad de respuesta se mantiene de forma estable hasta 360 requests por minuto, luego de esto crece de forma no lineal cuando se pasa a 420 y 480 requests por minuto.
+
+Respecto a las pruebas anteriores observamos una mejora importante en la cantidad máxima de requests por minuto antes de llegar a los 1500 ms, que es analizada en el apartado final del documento. Así mismo se presentó un porcentaje de error inferior, con errores solo en 2 iteraciones.
+
+
 <img width="515" alt="image" src="https://user-images.githubusercontent.com/98893623/203196032-01da3f3d-7d01-46b8-a93b-ce5782986890.png">
 
 <img width="495" alt="image" src="https://user-images.githubusercontent.com/98893623/203195882-609522f6-516b-4057-9592-34f29cc602b9.png">
 
 <img width="497" alt="image" src="https://user-images.githubusercontent.com/98893623/203195939-7f7ecfd5-1a23-4b76-9660-9f863df3abd3.png">
-
-
-
-<image>
-
-<image>
-
-En las iteraciones de cada prueba hacemos 3 loops en Jmeter consecutivos cada uno de 1 minuto y de acuerdo a la cantidad descrita en la columna _Numero de iteraciones por minuto_ de la siguiente tabla. 
-En la primera iteración de cada prueba las máquinas aún no han escalado, es decir solo se tiene una VM encendida en el grupo (MIG), en las siguientes iteraciones se envían las pruebas antes de que el balanceador des-escale y llegue de nuevo a una sola instancia.
-La alta latencia en las primeras iteraciones de cada prueba hace que el tiempo promedio de cada prueba aumente así como el porcentaje de error.
-
-
-Las hipótesis que tenemos respecto al alto porcentaje de error de las primeras iteraciones de cada prueba es que se deben a que: (1) la instancia que está encendida recibe mucho tráfico en poco tiempo y no alcanza a responder todos los requests, haciendo que algunos lleguen al time out y (2) que el balanceador de carga envía peticiones a instancias donde la aplicación aún está lista para responder.
-
 
 
 
@@ -90,7 +83,7 @@ No se evidencia mayor impacto en la CPU con los niveles de carga de la prueba ..
 
 ## Comparación de los resultados
 
-Al validar las pruebas de carga de la cuarta entrega se evidencia que al implementar Cloud Pub/Sub en conjunto con auto scaling del backend con grupo de instancias administrado en GCP, los requests por minuto procesados en menos de 1500 ms aumentaron aproximadamente de 120 RPM a 420 RPM y la cantidad de archivos procesados antes de 10 min aumentaron de 16 a un promedio de 74. Sobre esto último es importante mencionar que no alcanzamos a superar la métrica de los 10 minutos, solo se llegó hasta 3:32 min, debido a que el worker no tiene la capacidad de procesar una mayor cantidad de mensajes de la cola Pub/Sub, lo que causaba que el proceso python terminase abruptamente.
+Al validar las pruebas de carga de la cuarta entrega se evidencia que al implementar Cloud Pub/Sub en conjunto con auto scaling del backend con grupo de instancias administrado en GCP, los requests por minuto procesados en menos de 1500 ms aumentaron aproximadamente de 120 RPM a 420 RPM y la cantidad de archivos procesados antes de 10 min aumentaron de 16 a un promedio de 74. Sobre esto último es importante mencionar que se alcanzó a superar la métrica de los 10 minutos, solo se llegó hasta 3:32 min, debido a que el worker no tiene la capacidad de procesar una mayor cantidad de mensajes de la cola Pub/Sub, lo que causaba que el proceso python terminase abruptamente.
 
 Consideramos que lo anterior puede estar relacionado a las siguientes causas:
 
@@ -126,7 +119,7 @@ Las limitaciones que evidenció el equipo y que son puntos de mejora para siguie
 
 * El proceso de inicio del sistema operativo Debian aumentó el tiempo de encendido de las instancias durante el auto escalamiento.
 
-* Dificultad en la implementación del suscriber Pub/Sub (timeouts, message ack, database context).
+* Dificultad en la implementación del suscriber Pub/Sub (timeouts, message ack, database context, control flow).
 
 * Imposibilidad de implementar el health-check para el grupo de instancias administradas del worker, dado que la configuración del mismo utiliza parámetros como protocolos y puertos, sin embargo para el worker se requería conocer el estado del proceso python en ejecución.
 
