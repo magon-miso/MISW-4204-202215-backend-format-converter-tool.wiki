@@ -119,7 +119,7 @@ Las limitaciones que evidenció el equipo y que son puntos de mejora para siguie
 
 * El proceso de inicio del sistema operativo Debian aumentó el tiempo de encendido de las instancias durante el auto escalamiento.
 
-* Dificultad en la implementación del suscriber Pub/Sub (timeouts, message ack, database context, control flow).
+* Dificultad en la implementación del suscriber Pub/Sub (timeouts, message ack, database context, flow control).
 
 * Imposibilidad de implementar el health-check para el grupo de instancias administradas del worker, dado que la configuración del mismo utiliza parámetros como protocolos y puertos, sin embargo para el worker se requería conocer el estado del proceso python en ejecución.
 
