@@ -1,10 +1,10 @@
 
 ## Escenario 1 - Resultados de las pruebas
+<img width="494" alt="image" src="https://user-images.githubusercontent.com/98893623/203195343-c8ae5e9a-ab50-4e9c-ad64-65f0cd0e16ce.png">
+<img width="495" alt="image" src="https://user-images.githubusercontent.com/98893623/203195447-efe33722-acd1-41c3-81a0-10b12fc42d66.png">
 
-<img width="517" alt="image" src="https://user-images.githubusercontent.com/98893623/201790593-3d1abd00-2f2c-4539-984b-4ec1aed47226.png">
 
-<img width="543" alt="image" src="https://user-images.githubusercontent.com/98893623/201765782-ddddb529-266f-4f1e-8db7-96b8e7ca6d9b.png">
-
+EDITAR:
 En las iteraciones de cada prueba hacemos 3 loops en Jmeter consecutivos cada uno de 1 minuto y de acuerdo a la cantidad descrita en la columna _Numero de iteraciones por minuto_ de la siguiente tabla. 
 En la primera iteración de cada prueba las máquinas aún no han escalado, es decir solo se tiene una VM encendida en el grupo (MIG), en las siguientes iteraciones se envían las pruebas antes de que el balanceador des-escale y llegue de nuevo a una sola instancia.
 La alta latencia en las primeras iteraciones de cada prueba hace que el tiempo promedio de cada prueba aumente así como el porcentaje de error.
