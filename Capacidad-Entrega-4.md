@@ -26,31 +26,23 @@ Las hipótesis que tenemos respecto al alto porcentaje de error de las primeras 
 
 ## Escenario 1 - Monitoreo Recursos
 
-### 60 threads en 60 segs, durante 3 minutos - 1 request/seg
+### Autoescalamiento
 
-El servidor web escala a 3 instancias desde la primera iteración, llegando al 105% de CPU de la primera instancia, sin embargo se toma cerca de 1 minuto mientras inicia las otras dos instancias y un minuto mas en tener las 3 instancias arriba, lo que se refleja en el tiempo de respuesta promedio de la primera iteración de la prueba. Durante la segunda y tercera iteración, alcanza un 30% promedio de uso de CPU por cada instancia, probablemente porque las 3 instancias ya se encontraban en ejecución.
+...
 
-![03-webserver-group-60-60-3-monitoring1](https://user-images.githubusercontent.com/98719877/201770190-99317a84-6cfc-4064-8d9f-49357ecbca73.png)
+![entreg4-web-server-01](https://user-images.githubusercontent.com/98719877/203198450-944c043f-a1c3-4198-a375-e4b0edb521ce.png)
 
-![03-webserver-group-60-60-3-monitoring2](https://user-images.githubusercontent.com/98719877/201770208-afaac9fc-94d1-4467-b937-a29b14d167c2.png)
+### CPU 
 
-### 120 threads en 60 segs, durante 3 minutos - 2 request/seg
+...
 
-El servidor web escala a 3 instancias desde la primera iteración, llegando al 125% de CPU de la primera instancia mientras inicias las otras dos instancias, lo que se refleja en el tiempo de respuesta promedio de la primera iteración de la prueba. Durante la segunda y tercera iteración, alcanza un 50% promedio de uso de CPU por cada instancia, muy probablemente porque las 3 instancias ya se encontraban en ejecución. La imagen evidencia una sola instancia al iniciar la primera iteración, auto-escalamiento a 3 instancias durante las 3 iteraciones y nuevamente 1 instancia al final de la prueba.
+![entreg4-web-server-02](https://user-images.githubusercontent.com/98719877/203198457-566afe21-9bee-4caf-be01-a49e97b2b65c.png)
 
-![02-webserver-group-120-60-3-monitoring1](https://user-images.githubusercontent.com/98719877/201759397-1e9d1b06-8d25-472c-8ee5-d8d3da9f36b5.png)
+### I/O, Network
 
-![02-webserver-group-120-60-3-monitoring2](https://user-images.githubusercontent.com/98719877/201759401-a5c7313a-0aa2-4df7-bc43-a557587cf1bd.png)
+...
 
-
-### 180 threads en 60 segs, durante 3 minutos - 3 request/seg
-
-El servidor web escala a 3 instancias desde la primera iteración, llegando al 100% de la CPU de cada instancia. Durante la segunda y tercera iteración de la prueba, solo alcanza un 70% promedio de uso de CPU por cada instancia, muy probablemente porque las 3 instancias ya se encontraban en ejecución. La imagen evidencia una sola instancia al iniciar la primera iteración, auto-escalamiento a 3 instancias durante las 3 iteraciones y nuevamente 1 instancia al final de las mismas.
-
-![01-webserver-group-180-60-3-monitoring1](https://user-images.githubusercontent.com/98719877/201754464-d439c3fc-27d9-44db-b18e-b12e5835d709.png)
-
-![01-webserver-group-180-60-3-monitoring2](https://user-images.githubusercontent.com/98719877/201759027-d512b53a-9b7b-4d70-9b17-153e5e6506ea.png)
-
+![entreg4-web-server-03](https://user-images.githubusercontent.com/98719877/203198471-766653b6-1014-410c-98dc-118fbccf2692.png)
 
 ## Escenario 2 - Resultados de las pruebas
 
@@ -62,32 +54,39 @@ El servidor web escala a 3 instancias desde la primera iteración, llegando al 1
 
 ## Escenario 2 - Monitoreo Recursos
 
-### 60 Threads en 60 segs - 1 request/seg: 
+...
 
-CPU presenta consumo inferior al 100% (Aproximadamente 80% de utilización) durante 3:18 min. mientras procesa 60 archivos, en cuanto a consumo de memoria se observa una utilización aproximada del 21% o 22% en la iteración.
+### Autoescalamiento
 
-![04-worker-60-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797324-b4c72df1-ec43-4674-aa4c-2093567b1dc1.png)
+![entreg4-worker-01](https://user-images.githubusercontent.com/98719877/203198654-e760c058-a647-4f13-829b-8476d784b716.png)
 
-### 120 Threads en 60 segs - 1 request/seg: 
+...
 
-CPU continua con una utilización inferior al 100% durante 7:27 min. mientras procesa 120 archivos, memoria estable, se observa un pico que no supera el 25% manteniéndose por encima del 22% en la iteración. 
+### CPU
 
-![05-worker-120-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797339-03cbbca2-a026-4ee3-a87a-d089c55dde08.png)
+![entreg4-worker-02](https://user-images.githubusercontent.com/98719877/203198665-91b1d015-05ca-44fd-a21c-9ccd74589a30.png)
 
-### 150 Threads en 60 segs - 1 request/seg: 
+...
 
-CPU continua su utilización por debajo del 100% durante 9:35 min. mientras procesa 150 archivos, memoria estable entre 22% en la iteración.
+### I/O, Network
 
-![06-worker-150-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201798919-9b0cc31e-fd23-4d9e-ab65-1381a0a9bd52.png)
+![entreg4-worker-03](https://user-images.githubusercontent.com/98719877/203198674-098e6c59-77bd-4c61-901c-8fc989c5eb3e.png)
 
-### 180 Threads en 60 segs - 1 request/seg: 
 
-CPU se mantiene por debajo del 100% durante 11:41 min. mientras procesa 180 archivos, memoria estable entre 23% en la iteración.
+## Database CPU Utilization:
 
-![07-worker-180-60-1-monitoring](https://user-images.githubusercontent.com/98719877/201797284-9260eef8-28ea-4d98-9685-78c6e44d5914.png)
+No se evidencia mayor impacto en la CPU con los niveles de carga de la prueba ......
+
+![entreg4-cloud-sql](https://user-images.githubusercontent.com/98719877/203198868-856e53a3-92bb-4df2-bbd3-66a69283debf.png)
+
+## Evidencia Mensajes Pub/Sub:
+
+![entreg4-pubsub](https://user-images.githubusercontent.com/98719877/203198953-52a3ad27-f03c-4e1c-8e22-4192c320680d.png)
 
 ## Evidencia de carga de archivos:
-![11-bucket](https://user-images.githubusercontent.com/98719877/201798999-849560c4-0288-43a7-9e5d-4f5869bd32f2.png)
+
+![entreg4-storage](https://user-images.githubusercontent.com/98719877/203198733-49e5f492-2442-41a6-90bd-c41a3ea870b5.png)
+
 
 ## Comparación de los resultados
 Al validar las pruebas de carga se evidencia que para esta tercera entrega con implementación de auto escalabilidad de la capa web en la nube utilizando balanceador de carga y un grupo de instancias adminsitrado, los requests por minuto disminuyeron aproximadamente de 360 RPM a 120 RPM y la cantidad de archivos procesados antes de 10 minutos disminuyeron de 22 a 16.
@@ -102,8 +101,6 @@ Consideramos que lo anterior se puede deber a:
 ## Consideraciones necesarias para escalar las aplicaciones para que soporte miles de usuarios
 
 Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el equipo identifica los siguientes puntos que pueden ser claves para cumplir esta meta y deberían ser evaluados en futuras implementaciones:
-
-* 
 
 * El uso de sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos.
 
