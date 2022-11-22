@@ -17,7 +17,7 @@ Específicamente vamos a probar la capacidad y desempeño de la aplicación en:
 1. El endpoint tipo POST que permite cargar archivos para su conversión y que crear tareas en el back que se ejecutan posteriormente. Para este caso se inicia con una carga de 60 peticiones en un periodo de tiempo de 1 minuto, controlando que el tiempo de respuesta no ecceda los 1500 ms, dicha carga se aumenta progresivamente.
 2. El componente de conversión de archivos. En este caso se medirá la cantidad promedio de archivos convertidos por minuto, sin que el inicio de la conversión de un archivo supere 10 minutos desde el momento que se recibe la petición. Se iniciará con 60 archivos enviados para procesamiento y se aumentará la carga gradualmente.
 
-Por cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados. (Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/An%C3%A1lisis-de-Capacidad---Entrega-2)).
+Por cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados. (Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad-Entrega-4)).
 
 Se escogen estas métricas porque se alinean con lo que puede ser una experiencia de usuario aceptable al usar el servicio, que se convierte en  uno de los principales criterios y puede estar presente en los SLAs que hagan parte del proyecto.
 
@@ -162,7 +162,7 @@ td
 
 
 ### Iteraciones
-En la siguiente tabla se muestran las iteraciones que se llevaron a cabo en cada escenario por prueba. En cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados (Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/An%C3%A1lisis-de-Capacidad---Entrega-2)).
+En la siguiente tabla se muestran las iteraciones que se llevaron a cabo en cada escenario por prueba. En cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron por lo menos 3 iteraciones para mejorar la confiabilidad de los resultados (Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad-Entrega-4)).
 
 ### Configuración del sistema
 **Descripción general de la arquitectura**
@@ -171,7 +171,7 @@ Como arquitectura de la aplicación se tiene un API REST que recibe las solicitu
 
 Las solicitudes relacionadas a tareas para conversión de archivos se persisten en la base de datos usando un motor de Postgres que provee CGP en su servicio Clou SQL y su ejecución se encola usando una táctica de pubsub con el servicio de PUB/SUB de GCP, para luego ser recibidas por el componente _Audio Converter_ que se encarga del proceso de conversión.
 
-El despliegue de los componentes se hace usando los servicios Compute Engine y Cloud SQL ofrecidos por GCP:
+El despliegue de los componentes se hace utilizando los siguientes servicios en alta disponibilidad ofrecidos por GCP: Compute Engine, Managed Instance Group, Cloud Load Balancer, Cloud SQL, Cloud Storage y Cloud Pub/Sub.
 
 * **Configuración grupos de instancias:** Se crearon dos grupos de instancias, la primera con la imagen base del web server y el segundo con la imagen base del worker, la configuración que se propuso para estos componente es la siguiente. También se configuraron en dos zonas para mejorar la disponibilidad:
 
@@ -188,7 +188,7 @@ Configuración en dos zonas de disponibilidad
 
 Se estableció una instancia por defecto para atender las peticiones y una métrica del 60% de CPU para disparar el escalado, se puede escalar hasta tres instancias
 
-* **Balanceador de carga:** al balanceador de carga se le asignó como backend el grupo de instancias y se estipuló el tiempo de timeout, se agregó una configuración de health checks y se estableción el máximo de request por segundo en 60 con una tasa de utilización del 80% la cual define el punto donde se van a comenzar a redirigir las peticiones a otras instancias.
+* **Balanceador de carga:** al balanceador de carga se le asignó como backend el grupo de instancias y se estipuló el tiempo de timeout, se agregó una configuración de health checks y se estableció el máximo de request por segundo en 60 con una tasa de utilización del 80% la cual define el punto donde se van a comenzar a redirigir las peticiones a otras instancias.
 
 Front-end balanceador
 
@@ -198,15 +198,15 @@ Back-end balanceador
 
 ![Backend-balanceador](https://user-images.githubusercontent.com/99229818/201757080-50e97c34-b185-4541-9e35-dff684de673b.png)
 
-* **web-converter:**  Contiene la API REST implementada en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro.
+* **web-server:**  Contiene la API REST implementada en Flask. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro. Se ejcuta sobre Gunicorn configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes.
 
-* **worker:** Contiene el componente de conversión implementado en Python. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro. Ejecutado sobre Guicorn (configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes).
+* **worker:** Contiene el componente de conversión de archivos de audio implementado en Python. Corre sobre una VM de GCP (Compute Engine) con una distribución Debian GNU/Liux 11, de tipo e2-small con 2 CPU virtuales, 4GB de memoria y 10GB de disco duro. 
 
-* **Bucket:**  grupo de contenedores de almacenamiento tipo estándar ubicado en la región las Vegas. Corre sobre una instancia del servicio de Cloud Storage de GCP.
+* **Cloud Storage :** servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker, ubicado en la región las Vegas. .
 
-* **db-converter:** Contiene la base de datos de Postgres. Corre sobre una instancia del servicio Cloud SQL de GCP.
+* **Cloud SQL - PostgreSQL:** Contiene la base de datos db-converter para almacenar las tareas de conversión de archivos de audio desde el API y que luego serán actualizadas desde el worker. 
 
-* **pub-sub:** Broker de mensajería proporcionado por GCP.
+* **Cloud Pub/Sub:** servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber).
 
 Topics
 
@@ -240,9 +240,8 @@ Para el análisis de los resultados se tienen establecidas las siguientes métri
 
 * Potencial latencia introducida por transferencia de archivos entre disco local/bucket - bucket/disco local/bucket y/o la base de datos postgresql en modo development.
 
-* Dificultades en la integración con Cloud Storage de Google
+* Dificultad en la integración con Cloud Storage de Google
 
 * Dificultad en evidenciar la salud de la máquina que aloja el worker, ya que no contiene un servidor web que nos exponga el estado de la VM.
 
-* El desconocimiento de la herramienta de PUB/SUB puede llevar al equipo a una mala configuración, por ende defectos en el funcionamiento.
-
+* El desconocimiento del servicio de mensajería Pub/Sub puede llevar al equipo a una mala configuración, por ende defectos en el funcionamiento.
