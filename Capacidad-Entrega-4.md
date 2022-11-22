@@ -20,7 +20,6 @@ La alta latencia en las primeras iteraciones de cada prueba hace que el tiempo p
 
 Las hipótesis que tenemos respecto al alto porcentaje de error de las primeras iteraciones de cada prueba es que se deben a que: (1) la instancia que está encendida recibe mucho tráfico en poco tiempo y no alcanza a responder todos los requests, haciendo que algunos lleguen al time out y (2) que el balanceador de carga envía peticiones a instancias donde la aplicación aún está lista para responder.
 
-<img width="434" alt="image" src="https://user-images.githubusercontent.com/98893623/201766658-7db3f325-1f2a-4fa3-8783-fa449abbe019.png">
 
 
 
