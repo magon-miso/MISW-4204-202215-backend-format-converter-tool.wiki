@@ -175,11 +175,26 @@ El despliegue de los componentes se hace usando los servicios Compute Engine y C
 
 * **Configuración grupos de instancias:** Se crearon dos grupos de instancias, la primera con la imagen base del web server y el segundo con la imagen base del worker, la configuración que se propuso para estos componente es la siguiente. También se configuraron en dos zonas para mejorar la disponibilidad:
 
+Grupos de instancias
+
+![image](https://user-images.githubusercontent.com/99229818/203197781-ce3e3d6b-9974-4aa0-aeb6-fe7f0bc3542a.png)
+
 ![Configuración escala automática](https://user-images.githubusercontent.com/99229818/201755084-7be53fff-b5e0-47a1-94e1-e4b1ed95e0c9.png)
+
+Configuración en dos zonas de disponibilidad
+
+![image](https://user-images.githubusercontent.com/99229818/203197249-4282af37-c38c-495c-986f-bae0fb078809.png)
+
 
 Se estableció una instancia por defecto para atender las peticiones y una métrica del 60% de CPU para disparar el escalado, se puede escalar hasta tres instancias
 
 * **Balanceador de carga:** al balanceador de carga se le asignó como backend el grupo de instancias y se estipuló el tiempo de timeout, se agregó una configuración de health checks y se estableción el máximo de request por segundo en 60 con una tasa de utilización del 80% la cual define el punto donde se van a comenzar a redirigir las peticiones a otras instancias.
+
+Front-end balanceador
+
+![image](https://user-images.githubusercontent.com/99229818/203197598-7db5adb7-013f-479d-ba80-f780654be6f4.png)
+
+Back-end balanceador
 
 ![Backend-balanceador](https://user-images.githubusercontent.com/99229818/201757080-50e97c34-b185-4541-9e35-dff684de673b.png)
 
