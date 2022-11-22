@@ -48,7 +48,6 @@ Las consideraciones y análisis de este comportamiento se encuentra en los apart
 <img width="592" alt="image" src="https://user-images.githubusercontent.com/98893623/203197571-03fa9e83-e618-4512-b81a-76c1d3cce7a0.png">
 
 
-
 ## Escenario 2 - Monitoreo Recursos
 
 ### Autoescalamiento
@@ -67,20 +66,21 @@ Para las dos iteraciones ejecutadas en el segundo escenario, se evidencia que la
 
 ![entreg4-worker-03](https://user-images.githubusercontent.com/98719877/203198674-098e6c59-77bd-4c61-901c-8fc989c5eb3e.png)
 
+## Evidencia uso servicios GCP
 
-## Database CPU Utilization:
+### Mensajes Pub/Sub:
+
+![entreg4-pubsub](https://user-images.githubusercontent.com/98719877/203198953-52a3ad27-f03c-4e1c-8e22-4192c320680d.png)
+
+### Carga de archivos Cloud Storage:
+
+![entreg4-storage](https://user-images.githubusercontent.com/98719877/203198733-49e5f492-2442-41a6-90bd-c41a3ea870b5.png)
+
+### Cloud SQL:
 
 No se evidencia ningún impacto en la CPU con los niveles de carga de las pruebas en los dos escenarios.
 
 ![entreg4-cloud-sql](https://user-images.githubusercontent.com/98719877/203198868-856e53a3-92bb-4df2-bbd3-66a69283debf.png)
-
-## Evidencia Mensajes Pub/Sub:
-
-![entreg4-pubsub](https://user-images.githubusercontent.com/98719877/203198953-52a3ad27-f03c-4e1c-8e22-4192c320680d.png)
-
-## Evidencia de carga de archivos:
-
-![entreg4-storage](https://user-images.githubusercontent.com/98719877/203198733-49e5f492-2442-41a6-90bd-c41a3ea870b5.png)
 
 
 ## Comparación de los resultados
