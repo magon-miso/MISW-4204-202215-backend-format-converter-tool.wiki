@@ -51,19 +51,17 @@ Las consideraciones y análisis de este comportamiento se encuentra en los apart
 
 ## Escenario 2 - Monitoreo Recursos
 
-...
-
 ### Autoescalamiento
+
+A pesar que al final de las pruebas de cada iteración el proceso python se auto detiene por el desbordamiento de mensajes a procesar, se evidencia que las instancias no desescalan.
 
 ![entreg4-worker-01](https://user-images.githubusercontent.com/98719877/203198654-e760c058-a647-4f13-829b-8476d784b716.png)
 
-...
-
 ### CPU
 
-![entreg4-worker-02](https://user-images.githubusercontent.com/98719877/203198665-91b1d015-05ca-44fd-a21c-9ccd74589a30.png)
+Para las dos iteraciones ejecutadas en el segundo escenario, se evidencia que la utilización de CPU alcanza a superar la capacidad de CPU en un factor de 3 a 4 veces, muy probablemente por la ejecución en paralelo de la función asíncrona que procesa el mensaje de la tarea de conversión de archivos de audio.
 
-...
+![entreg4-worker-02](https://user-images.githubusercontent.com/98719877/203198665-91b1d015-05ca-44fd-a21c-9ccd74589a30.png)
 
 ### I/O, Network
 
@@ -104,11 +102,13 @@ Consideramos que lo anterior puede estar relacionado a las siguientes causas:
 
 Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el equipo identifica los siguientes puntos que pueden ser claves para cumplir esta meta y deberían ser evaluados en futuras implementaciones:
 
+* Utilizar instancias compute-optimized para el worker.
+
 * Utilizar sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos de iniciar.
 
 * Implementar el health-check del grupo de instancias administradas del worker.
 
-* Aumentar el límite máximo del grupo de instancias administradas tanto para el seb-server como para el worker.
+* Aumentar el límite máximo del grupo de instancias administradas tanto para el web-server como para el worker.
 
 * Optimizar el tiempo promedio del request separando a una tarea asincrona la carga del archivo original en Cloud Storage y una vez esté cargado se envíe el mensaje a la cola para ser procesado por el(los) worker(s).
 
@@ -123,7 +123,7 @@ Las limitaciones que evidenció el equipo y que son puntos de mejora para siguie
 
 * El proceso de inicio del sistema operativo Debian aumentó el tiempo de encendido de las instancias durante el auto escalamiento.
 
-* Dificultad en la implementación del suscriber Pub/Sub (timeouts, message ack, database context, flow control).
+* Dificultad en la implementación y configuración del suscriber Pub/Sub (timeouts, message ack, database context, flow control).
 
 * Imposibilidad de implementar el health-check para el grupo de instancias administradas del worker, dado que la configuración del mismo utiliza parámetros como protocolos y puertos, sin embargo para el worker se requería conocer el estado del proceso python en ejecución.
 
