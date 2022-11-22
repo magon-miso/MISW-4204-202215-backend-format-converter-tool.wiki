@@ -89,20 +89,32 @@ No se evidencia mayor impacto en la CPU con los niveles de carga de la prueba ..
 
 
 ## Comparación de los resultados
-Al validar las pruebas de carga se evidencia que para esta tercera entrega con implementación de auto escalabilidad de la capa web en la nube utilizando balanceador de carga y un grupo de instancias adminsitrado, los requests por minuto disminuyeron aproximadamente de 360 RPM a 120 RPM y la cantidad de archivos procesados antes de 10 minutos disminuyeron de 22 a 16.
 
-Consideramos que lo anterior se puede deber a:
+Al validar las pruebas de carga de la cuarta entrega se evidencia que al implementar Cloud Pub/Sub en conjunto con auto scaling del backend con grupo de instancias administrado en GCP, los requests por minuto procesados en menos de 1500 ms aumentaron aproximadamente de 120 RPM a 420 RPM y la cantidad de archivos procesados antes de 10 min aumentaron de 16 a un promedio de 74. Sobre esto último es importante mencionar que no alcanzamos a superar la métrica de los 10 minutos, solo se llegó hasta 3:32 min, debido a que el worker no tiene la capacidad de procesar una mayor cantidad de mensajes de la cola Pub/Sub, lo que causaba que el proceso python terminase abruptamente.
 
-* El despliegue y ejecución de las pruebas en esta ocasión se realizó sobre máquinas virtuales con S.O. Debian, a diferencia de la implementación local que se realizó desde contenedores con S.O. Alpine, el cual es mucho más liviano.
+Consideramos que lo anterior puede estar relacionado a las siguientes causas:
 
-* Se añadió tiempo de latencia a la carga de imágenes desde el API dado que la implementación de buckets de Cloud Storage adicionó 400ms de upload/download apróximadamente.
+* Configuración de las grupo de instancias administradas del web server en alta disponibilidad.
+
+* Cambio del broker Redis en una instancia de Compute Engine al servicio de mensajería asíncrona autoadministrado de GCP (Pub/Sub).
+
+* Implementación de la función asíncrona para el procesamiento del mensaje por parte del suscriber del tópico Pub/Sub, brindando capacidad de procesamiento en paralelo.
+
+* No se logró implementar un health-check para el grupo de instancias administradas del worker, de tal manera que cuando el proceso python se detenía abruptamente por el desbordamiento de mensajes, nunca se reemplazaron las instancias unhealth.
 
 
 ## Consideraciones necesarias para escalar las aplicaciones para que soporte miles de usuarios
 
 Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el equipo identifica los siguientes puntos que pueden ser claves para cumplir esta meta y deberían ser evaluados en futuras implementaciones:
 
-* El uso de sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos.
+* Utilizar sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos de iniciar.
+
+* Implementar el health-check del grupo de instancias administradas del worker.
+
+* Aumentar el límite máximo del grupo de instancias administradas tanto para el seb-server como para el worker.
+
+* Optimizar el tiempo promedio del request separando a una tarea asincrona la carga del archivo original en Cloud Storage.
+
 
 ## Limitaciones del despliegue
 
@@ -112,4 +124,9 @@ Las limitaciones que evidenció el equipo y que son puntos de mejora para siguie
 
 * El no manejo de las excepciones por parte del proceso worker impactó algunas pruebas deteniendo el procesamiento y el servicio en si mismo.
 
-* El uso de máquinas virtuales agregó complejidad al despliegue, ya que para correr las aplicaciones había que instalar todas las dependencias necesarias para ejecutarla correctamente y si se creaba una nueva máquina virtual se debía repetir el mismo proceso. Además, los procesos de inicio de un sistema operativo como Debian aumenta el tiempo de encendido de la aplicación, esto no permite atender las peticiones en el momento que se requiere, sobrecargando una instancia y generando errores.
+* El proceso de inicio del sistema operativo Debian aumentó el tiempo de encendido de las instancias durante el auto escalamiento.
+
+* Dificultad en la implementación del suscriber Pub/Sub (timeouts, message ack, database context).
+
+* Imposibilidad de implementar el health-check para el grupo de instancias administradas del worker, dado que la configuración del mismo utiliza parámetros como protocolos y puertos, sin embargo para el worker se requería conocer el estado del proceso python en ejecución.
+
