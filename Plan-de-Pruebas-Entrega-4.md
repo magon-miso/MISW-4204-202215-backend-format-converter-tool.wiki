@@ -208,6 +208,15 @@ Back-end balanceador
 
 * **pub-sub:** Broker de mensajería proporcionado por GCP.
 
+Topics
+
+![image](https://user-images.githubusercontent.com/99229818/203199435-fe532c2e-a72d-45de-9733-24c0b76c96bb.png)
+
+Subscripciones
+
+![image](https://user-images.githubusercontent.com/99229818/203199532-ce7612ec-482f-45c0-8439-55fcd85cb445.png)
+
+
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
 
 **Sistemas de terceros o externos requeridos**: Para el envío de los emails de notificación se usa el servidor de gmail.
