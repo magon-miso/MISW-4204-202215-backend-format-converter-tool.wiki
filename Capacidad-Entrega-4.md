@@ -91,7 +91,7 @@ Consideramos que lo anterior puede estar relacionado a las siguientes causas:
 
 * Cambio del broker Redis en una instancia de Compute Engine al servicio de mensajería asíncrona autoadministrado de GCP (Pub/Sub).
 
-* Implementación de la función asíncrona para el procesamiento del mensaje por parte del suscriber del tópico Pub/Sub, brindando capacidad de procesamiento en paralelo.
+* Implementación en el worker de la función asíncrona para el procesamiento del mensaje por parte del suscriber del tópico Pub/Sub, brindando capacidad de procesamiento en paralelo.
 
 * No se logró implementar un health-check para el grupo de instancias administradas del worker, de tal manera que cuando el proceso python se detenía abruptamente por el desbordamiento de mensajes, nunca se reemplazaron las instancias unhealth.
 
