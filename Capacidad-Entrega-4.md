@@ -87,7 +87,7 @@ Al validar las pruebas de carga de la cuarta entrega se evidencia que al impleme
 
 Consideramos que lo anterior puede estar relacionado a las siguientes causas:
 
-* Configuración de las grupo de instancias administradas del web server en alta disponibilidad.
+* Configuración del grupo de instancias administradas del web server en alta disponibilidad.
 
 * Cambio del broker Redis en una instancia de Compute Engine al servicio de mensajería asíncrona autoadministrado de GCP (Pub/Sub).
 
