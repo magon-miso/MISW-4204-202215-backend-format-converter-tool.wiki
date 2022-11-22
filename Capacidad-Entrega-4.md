@@ -21,19 +21,17 @@ Respecto a las pruebas anteriores observamos una mejora importante en la cantida
 
 ### Autoescalamiento
 
-...
+Desde la primera prueba con 60 RPM de la primera iteración se activa el auto escalamiento de las 3 instancias del web server. En la segunda y tercera iteración se evidencia un máximo de 4 instancias, sin embargo esto se explica porque en ese preciso instante el seb server estaba desescalando y volvió a escalar para mantener las 3 instacias.
 
 ![entreg4-web-server-01](https://user-images.githubusercontent.com/98719877/203198450-944c043f-a1c3-4198-a375-e4b0edb521ce.png)
 
 ### CPU 
 
-...
+Para las 3 iteraciones se evidencia que durante las pruebas de 480 RPM, la utilización de la CPU supera la capacidad, lo cual es coherente con el resultado de request promedio superior a 1500 ms.
 
 ![entreg4-web-server-02](https://user-images.githubusercontent.com/98719877/203198457-566afe21-9bee-4caf-be01-a49e97b2b65c.png)
 
 ### I/O, Network
-
-...
 
 ![entreg4-web-server-03](https://user-images.githubusercontent.com/98719877/203198471-766653b6-1014-410c-98dc-118fbccf2692.png)
 
@@ -68,7 +66,7 @@ Respecto a las pruebas anteriores observamos una mejora importante en la cantida
 
 ## Database CPU Utilization:
 
-No se evidencia mayor impacto en la CPU con los niveles de carga de la prueba ......
+No se evidencia ningún impacto en la CPU con los niveles de carga de las pruebas en los dos escenarios.
 
 ![entreg4-cloud-sql](https://user-images.githubusercontent.com/98719877/203198868-856e53a3-92bb-4df2-bbd3-66a69283debf.png)
 
