@@ -1,6 +1,9 @@
 
 ## Escenario 1 - Resultados de las pruebas
 
+<img width="495" alt="image" src="https://user-images.githubusercontent.com/98893623/203195882-609522f6-516b-4057-9592-34f29cc602b9.png">
+<img width="497" alt="image" src="https://user-images.githubusercontent.com/98893623/203195939-7f7ecfd5-1a23-4b76-9660-9f863df3abd3.png">
+
 <image>
 
 <image>
