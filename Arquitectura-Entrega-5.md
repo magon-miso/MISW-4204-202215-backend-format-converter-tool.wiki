@@ -2,11 +2,11 @@
 
 La aplicación de conversión de formato de archivos de audio esta conformada por un ```API REST``` que expone los servicios relacionados con la creación y autenticación de usuarios, además de la ejecución de tareas de conversión de archivos de audio (carga, descarga, lista tareas, detalle de tarea específica). Para ejecutar las tareas de conversión, el API carga el archivo a convertir a un bucket de ```Cloud Storage```, publica un mensaje a un topic de ```Cloud Pub/Sub```, registra la tarea en una base de datos PostgreSQL de ```Cloud SQL``` y finalmente responde el request con la información de la tarea.
 
-Para procesar la tarea de conversión, el componente ```Audio Converter (Worker)```, el cual funciona como un suscriber del tópico donde el API publica los mensajes de tareas, ejecuta los siguientes pasos: decodifica el mensaje, descarga el archivo del bucket, procesa el nuevo formato del archivo de audio utilizando la librería ```ffmpeg```, carga el archivo procesado al bucket y actualiza el estado de la tarea en base de datos a ```processed```.
+Para procesar la tarea de conversión, el componente ```Audio Converter (Worker)```, el cual funciona como un suscriber del tópico donde el API publica los mensajes de tareas, ejecuta los siguientes pasos: decodifica el mensaje, descarga el archivo del bucket, procesa el nuevo formato del archivo de audio utilizando la librería ```ffmpeg```, carga el archivo procesado al bucket y actualiza la fecha de procesamiento y el estado de la tarea en base de datos a ```processed```.
 
 ![entrega5-despliegue-PaaS-v1 0 drawio](https://user-images.githubusercontent.com/98719877/204030859-fc514f5b-6446-4245-8397-3e6a70a55688.png)
 
-A continuación se detalla la estrategia de despliegue de los componentes de la aplicación en los diferentes servicios GCP:
+A continuación se relaciona la estrategia de despliegue de los componentes de la aplicación en los diferentes servicios GCP:
 
 | Servicio       | Nombre       | Descripción | 
 |----------------|--------------|-------------|
@@ -23,4 +23,5 @@ A continuación se detalla la estrategia de despliegue de los componentes de la 
 
 ### Diagrama de componentes
 
-![image](https://user-images.githubusercontent.com/98719877/202820328-e7116ab1-0d44-4295-a414-96e7e1392b68.png)
+![image](https://user-images.githubusercontent.com/98719877/204044834-8d2af9e3-b469-47c5-a754-ba07f3a8b6c4.png)
+
