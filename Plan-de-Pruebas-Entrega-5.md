@@ -157,16 +157,17 @@ td
 
 * **Cloud Storage :** servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker, ubicado en la región las Vegas.
 
+![image](https://user-images.githubusercontent.com/98719877/204052789-14847831-2b2b-4ab7-9439-e418bed98308.png)
+
 * **Cloud SQL - PostgreSQL:** Contiene la base de datos db-converter para almacenar las tareas de conversión de archivos de audio desde el API y que luego serán actualizadas desde el worker. 
+
+![image](https://user-images.githubusercontent.com/98719877/204052943-02620e38-5c8d-4318-96a5-1da11e815764.png)
 
 * **Cloud Pub/Sub:** servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber).
 
 Topics
-
 ![image](https://user-images.githubusercontent.com/99229818/203199435-fe532c2e-a72d-45de-9733-24c0b76c96bb.png)
-
 Subscripciones
-
 ![image](https://user-images.githubusercontent.com/99229818/203199532-ce7612ec-482f-45c0-8439-55fcd85cb445.png)
 
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
