@@ -6,7 +6,7 @@ Para procesar la tarea de conversión, el componente ```Audio Converter (Worker)
 
 ![entrega4-escalamiento-backend-v1 1](https://user-images.githubusercontent.com/98719877/202824018-1b0c830d-99a5-4ed2-afce-c5aba7f40967.png)
 
-El despliegue de los componentes de la aplicación se implementa en App Engine:
+El despliegue de los componentes de la aplicación se implementa con App Engine:
 
 | App Engine | Descripción | 
 |------------|-------------|
@@ -21,13 +21,11 @@ Para la integración de los componentes de la aplicación se utilizan los siguie
 | Cloud Storage | servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker |
 | Cloud Pub/Sub | servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber) |
 
+Finalmente, para la ejecución de las pruebas se despliega una instancia windows en Compute Engine con JMeter: 
+
 | Instance | Descripción | 
 |----------|-------------|
 | jmeter   | Despliega JMeter para ejecutar las pruebas de carga/estrés dentro del ambiente de GCP y evitar latencias de internet |
-
-### Modelo de contexto
-
-![Contexto](https://user-images.githubusercontent.com/99229818/198921893-8cc96dcb-1faf-4d7f-97ed-7d2905810e9c.PNG)
 
 ### Modelo de clases
 
