@@ -4,28 +4,18 @@ La aplicación de conversión de formato de archivos de audio esta conformada po
 
 Para procesar la tarea de conversión, el componente ```Audio Converter (Worker)```, el cual funciona como un suscriber del tópico donde el API publica los mensajes de tareas, ejecuta los siguientes pasos: decodifica el mensaje, descarga el archivo del bucket, procesa el nuevo formato del archivo de audio utilizando la librería ```ffmpeg```, carga el archivo procesado al bucket y actualiza el estado de la tarea en base de datos a ```processed```.
 
-![entrega4-escalamiento-backend-v1 1](https://user-images.githubusercontent.com/98719877/202824018-1b0c830d-99a5-4ed2-afce-c5aba7f40967.png)
+![entrega5-despliegue-PaaS-v1 0 drawio](https://user-images.githubusercontent.com/98719877/204030859-fc514f5b-6446-4245-8397-3e6a70a55688.png)
 
-El despliegue de los componentes de la aplicación se implementa con App Engine:
+A continuación se detalla la estrategia de despliegue de los componentes de la aplicación en los diferentes servicios GCP:
 
-| App Engine | Descripción | 
-|------------|-------------|
-| web-server | Despliega el API REST para recibir los request de las tareas de conversión. |
-| worker     | Despliega el proceso de conversión de archivos de audio. |
-
-Para la integración de los componentes de la aplicación se utilizan los siguientes servicios GCP:
-
-| Servicio      | Descripción | 
-|---------------|-------------|
-| Cloud SQL     | servicio de base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión |
-| Cloud Storage | servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker |
-| Cloud Pub/Sub | servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber) |
-
-Finalmente, para la ejecución de las pruebas se despliega una instancia windows en Compute Engine con JMeter: 
-
-| Instance | Descripción | 
-|----------|-------------|
-| jmeter   | Despliega JMeter para ejecutar las pruebas de carga/estrés dentro del ambiente de GCP y evitar latencias de internet |
+| Servicio       | Nombre       | Descripción | 
+|----------------|--------------|-------------|
+| App Engine     | web-server   | Despliega el API REST para recibir los request de las tareas de conversión. |
+| App Engine     | worker       | Despliega el proceso de conversión de archivos de audio. |
+| Cloud SQL      | converter-db |servicio de base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión |
+| Cloud Storage  | format-converter-4204-bucket | servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker |
+| Cloud Pub/Sub  | audio-task   | servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber) |
+| Compute Engine | jmeter       | Despliega JMeter para ejecutar las pruebas de carga/estrés dentro del ambiente de GCP y evitar latencias de internet |
 
 ### Modelo de clases
 
