@@ -112,38 +112,40 @@ td
 </head>
 
 <body link="#0563C1" vlink="#954F72">
-|    | Archivo | Tamaño en bits |
-| -- | ------- | -------------- |
-| 1 | acdc-back-in-black-official-video.mp3 | 10109782 |
-| 2 | acdc-tnt.mp3 | 7823079 |
-| 3 | andres-calamaro-loco-videoclip-oficial.mp3 | 7553453 |
-| 4 | aterciopelados-bolero-falaz-cover-audio.mp3 | 7496269 |
-| 5 | aterciopelados-el-sortilegio-audio.mp3 | 9098772 |
-| 6 | aterciopelados-rompecabezas.mp3 | 8060624 |
-| 7 | boys II men - end of the road.mp3 | 5599488 |
-| 8 | el-matador.mp3 | 9937388 |
-| 9 | en-la-ciudad-de-la-furia-remasterizado-2007.mp3 | 12472960 |
-|10 | faint-official-music-video-linkin-park.mp3 | 6933602 |
-|11 | in-the-end-official-hd-music-video-linkin-park.mp3 | 7790304 |
-|12 | led-zeppelin-whole-lotta-love-official-music-video.mp3 | 10230311 |
-|13 | los-fabulosos-cadillacs-calaveras-y-diablitos-cover-audio.mp3 | 8697286 |
-|14 | los-fabulosos-cadillacs-siguiendo-la-luna-cover-audio.mp3 | 10285289 |
-|15 | los-fabulosos-cadillacs-vasos-vacios-official-audio.mp3 | 10504983 |
-|16 | mal-bicho.mp3 | 8097167 |
-|17 | megadeth-holy-warsthe-punishment-due.mp3 | 13583890 |
-|18 | numb-official-music-video-linkin-park.mp3 | 6763605 |
-|19 | soda-stereo-el-rito-official-audio.mp3 | 12898313 |
-|20 | soda-stereo-nada-personal-official-audio.mp3 | 11106257 |
-|21 | soda-stereo-signos-official-audio.mp3 | 10992422 |
-|22 | soda-stereo-tratame-suavemente-official-audio.mp3 | 7686964 |
-|23 | soda-stereo-un-misil-en-mi-placard-official-audio.mp3 | 7002135 |
-|24 | symphony-of-destruction.mp3 | 9096328 |
-|25 | te-para-tres-soda-stereo.mp3 | 6478458 |
-|26 | the-strokes-last-nite-official-music-video.mp3 | 6340223 |
-|27 | the-strokes-reptilia-official-music-video.mp3 | 7082246 |
-|28 | the-strokes-someday-official-music-video.mp3 | 6179220 |
-|29 | the-strokes-under-cover-of-darkness-official-music-video.mp3 | 9745443 |
-|30 | the-strokes-you-only-live-once-official-music-video.mp3 | 5954774 |
+
+  | Archivo | Tamaño en bits
+-- | -- | --
+1 | acdc-back-in-black-official-video.mp3 | 10109782
+2 | acdc-tnt.mp3 | 7823079
+3 | andres-calamaro-loco-videoclip-oficial.mp3 | 7553453
+4 | aterciopelados-bolero-falaz-cover-audio.mp3 | 7496269
+5 | aterciopelados-el-sortilegio-audio.mp3 | 9098772
+6 | aterciopelados-rompecabezas.mp3 | 8060624
+7 | boys II men - end of the road.mp3 | 5599488
+8 | el-matador.mp3 | 9937388
+9 | en-la-ciudad-de-la-furia-remasterizado-2007.mp3 | 12472960
+10 | faint-official-music-video-linkin-park.mp3 | 6933602
+11 | in-the-end-official-hd-music-video-linkin-park.mp3 | 7790304
+12 | led-zeppelin-whole-lotta-love-official-music-video.mp3 | 10230311
+13 | los-fabulosos-cadillacs-calaveras-y-diablitos-cover-audio.mp3 | 8697286
+14 | los-fabulosos-cadillacs-siguiendo-la-luna-cover-audio.mp3 | 10285289
+15 | los-fabulosos-cadillacs-vasos-vacios-official-audio.mp3 | 10504983
+16 | mal-bicho.mp3 | 8097167
+17 | megadeth-holy-warsthe-punishment-due.mp3 | 13583890
+18 | numb-official-music-video-linkin-park.mp3 | 6763605
+19 | soda-stereo-el-rito-official-audio.mp3 | 12898313
+20 | soda-stereo-nada-personal-official-audio.mp3 | 11106257
+21 | soda-stereo-signos-official-audio.mp3 | 10992422
+22 | soda-stereo-tratame-suavemente-official-audio.mp3 | 7686964
+23 | soda-stereo-un-misil-en-mi-placard-official-audio.mp3 | 7002135
+24 | symphony-of-destruction.mp3 | 9096328
+25 | te-para-tres-soda-stereo.mp3 | 6478458
+26 | the-strokes-last-nite-official-music-video.mp3 | 6340223
+27 | the-strokes-reptilia-official-music-video.mp3 | 7082246
+28 | the-strokes-someday-official-music-video.mp3 | 6179220
+29 | the-strokes-under-cover-of-darkness-official-music-video.mp3 | 9745443
+30 | the-strokes-you-only-live-once-official-music-video.mp3 | 5954774
+
 </body>
 </html>
 
@@ -155,11 +157,7 @@ td
 
 * **Cloud Storage :** servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker, ubicado en la región las Vegas.
 
-
-
 * **Cloud SQL - PostgreSQL:** Contiene la base de datos db-converter para almacenar las tareas de conversión de archivos de audio desde el API y que luego serán actualizadas desde el worker. 
-
-
 
 * **Cloud Pub/Sub:** servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber).
 
@@ -177,9 +175,9 @@ Subscripciones
 
 ### Herramientas para la prueba
 
-[JMeter](https://jmeter.apache.org/) se usa como herramienta principal para la ejecución de las pruebas. 
+* [JMeter](https://jmeter.apache.org/) se usa como herramienta principal para la ejecución de las pruebas. 
 
-Herramientas de observabilidad de los servicios ofrecidos GCP par medir el comportamiento de los recursos de los diferentes componentes de la aplciación (CPU, memoria y uso de disco).
+* Herramientas de observabilidad de los servicios ofrecidos GCP para medir el comportamiento de los recursos de los diferentes componentes de la aplicación (CPU, memoria y uso de disco).
 
 ### Métricas
 
