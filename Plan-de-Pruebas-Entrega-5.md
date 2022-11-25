@@ -183,8 +183,11 @@ td
 
 Para el análisis de los resultados se tienen establecidas las siguientes métricas:
 
-* Cantidad de usuarios por minuto que puede soportar la aplicación manteniendo un tiempo de respuesta inferior a 1500ms
-* Cantidad de archivos que pueden ser procesados por la aplicación por minuto, sin exceder un tiempo de procesamiento de 10 minutos por archivo.
+| Métrica | Descripción | 
+|---------|-------------|
+| Tiempo de Respuesta (Response Time) | Cantidad de usuarios por minuto que puede soportar la aplicación manteniendo un tiempo de respuesta inferior a 1500ms |
+| Capacidad de Procesamiento (Throughput) | Cantidad de archivos que pueden ser procesados por la aplicación por minuto, sin exceder un tiempo de procesamiento de 10 minutos por archivo |
+
 
 ### Riesgos
 
