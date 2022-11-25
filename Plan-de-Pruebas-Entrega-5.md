@@ -165,8 +165,9 @@ td
 
 * **Cloud Pub/Sub:** servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber).
 
-![image](https://user-images.githubusercontent.com/99229818/203199435-fe532c2e-a72d-45de-9733-24c0b76c96bb.png)
-![image](https://user-images.githubusercontent.com/99229818/203199532-ce7612ec-482f-45c0-8439-55fcd85cb445.png)
+![image](https://user-images.githubusercontent.com/98719877/204053140-53399d1c-fcc8-4bef-9357-76a2bb543d9b.png)
+
+![image](https://user-images.githubusercontent.com/98719877/204053179-43808696-2fe8-4b57-b572-bc2b7c5f9827.png)
 
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
 
