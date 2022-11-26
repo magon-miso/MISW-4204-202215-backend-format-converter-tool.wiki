@@ -28,23 +28,13 @@ Se escogen estas métricas porque se alinean con lo que puede ser una experienci
 
 ### Criterios de aceptación
 
-Los componente _web-server_ y _converter_ se despliegan en servicios App Engine de GCP, configurando los siguientes recursos en el respectivo archivo yaml:
+Los componente _web-server_ y _worker_ se despliegan en servicios App Engine de GCP, configurando los recursos en el respectivo archivo yaml, mientras que jmeter se despliega en una instancia de compute engine:
 
-| Característica | Valor | 
-|----------------|-------|
-| CPU            | 2     |
-| RAM            | 2G    |
-| Disk space     | 10G   |
-| Zona           | us-west4-b |
-
-Características de la máquina que aloja la herramienta Jmeter:
-
-| Característica    | Valor       | 
-|-------------------|-------------|
-| CPU               | i5-10400 CPU|
-| RAM               | 32G         |
-| Disk space        | 1T          |
-| OS                | Windows     |
+| Componente | Servicio   | CPU | RAM | Disk | Zone       |
+|------------|------------|-----|-----|------|------------|
+| web-server | App Engine | 2   | 2G  | 10G  | us-west4-b |
+| worker     | App Engine | 2   | 2G  | 10G  | us-west4-b |
+| jmeter     | Compute Engine | i5-10400 | 32G | 1T | us-west4-b |
 
 Escenarios de prueba 
 
