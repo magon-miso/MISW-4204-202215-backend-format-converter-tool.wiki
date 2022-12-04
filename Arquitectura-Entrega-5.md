@@ -24,3 +24,6 @@ A continuación se relaciona la estrategia de despliegue de los componentes de l
 ### Diagrama de componentes
 
 ![image](https://user-images.githubusercontent.com/98719877/205494737-ea9890db-5004-46cc-86fe-c08ab71a2b89.png)
+
+![image](https://user-images.githubusercontent.com/98719877/205496688-feedcb99-b7d4-4fa4-b999-b0cc3db6fa5d.png)
+
