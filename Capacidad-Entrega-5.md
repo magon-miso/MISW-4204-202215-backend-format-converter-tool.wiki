@@ -89,15 +89,9 @@ Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el 
 
 ## Limitaciones del despliegue
 
-Las limitaciones que evidenció el equipo y que son puntos de mejora para siguientes implementaciones son las siguientes:
+A continuación las limitaciones evidenciadas por el equipo y que son aspectos a mejorar:
 
-* La librería ffmpeg que soporta la conversión de archivos presentó comportamientos erróneos durante el procesamiento de algunos de éstos, comportamiento que no se evidenció en el despliegue de la primera entrega en contenedores con sistema operativo Alpine, a pesar que se trataba de la misma lista de audios.
+* Dificultad en el despliegue utilizando App Engine, por lo que se hizo necesario desplegar en Cloud Run.
 
-* El no manejo de las excepciones por parte del proceso worker impactó algunas pruebas deteniendo el procesamiento y el servicio en si mismo.
-
-* El proceso de inicio del sistema operativo Debian aumentó el tiempo de encendido de las instancias durante el auto escalamiento.
-
-* Dificultad en la implementación y configuración del suscriber Pub/Sub (timeouts, message ack, database context, flow control).
-
-* Imposibilidad de implementar el health-check para el grupo de instancias administradas del worker, dado que la configuración del mismo utiliza parámetros como protocolos y puertos, sin embargo para el worker se requería conocer el estado del proceso python en ejecución.
+* Dificultad en el funcionamiento del web-server en Cloud Run, probablemente relacionado con el load balancing automático o generado por algún tema de configuración.
 
