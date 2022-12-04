@@ -1,10 +1,10 @@
 ## Escenario 1 - Resultados de las pruebas
 
-Para cada prueba realizamos 3 iteraciones con el fin de tener datos que tengan una mayor validez, como se observa en la tabla de resultados de iteración por prueba. 
+Para cada prueba realizamos 3 iteraciones con el fin de tener datos que tengan una mayor validez, como se observa en la tabla de resultados de iteración por prueba.
 
-En cada prueba realizada iniciamos en 60 requests por minuto, sin embargo inmediatamente observamos que el promedio de respuesta superaba de manera importante la métrica de 1500 ms, por lo que tomamos la decisión de ir decreciendo en 15 requests por minuto para tratar de encontrar xxx.
+En cada prueba realizada iniciamos en 60 requests por minuto, sin embargo inmediatamente observamos que el promedio de respuesta superaba de manera importante la métrica de 1500 ms, por lo que tomamos la decisión de ir decreciendo en 15 requests por minuto para tratar de encontrar la cantidad de requests con los cuales se cumpliera el tiempo de respuesta esperado.
 
-Respecto a las pruebas anteriores observamos una mejora importante en la cantidad máxima de requests por minuto antes de llegar a los 1500 ms, que es analizada en el apartado final del documento. Así mismo se presentó un porcentaje de error inferior, con errores solo en 2 iteraciones.
+Sin embargo, aún enviando una sola solicitud se superaban los 1500ms de respuesta. Más detalles de este comportamiento se detallan en los apartados siguientes.
 
 <img width="512" alt="image" src="https://user-images.githubusercontent.com/98893623/205521114-890648e7-6930-4b6a-8cc0-39a16616c42a.png">
 
@@ -23,11 +23,9 @@ Con respecto a la utilización de la memoria, esta permanece estable por debajo 
 
 ## Escenario 2 - Resultados de las pruebas
 
-El mayor impacto de esta cuarta entrega se evidencia en el procesamiento asíncrono de archivos. Al compararlo con la entrega anterior se llegan a procesar hasta 5 veces más archivos por minuto, convirtiendo archivos en menos de 1 segundo en promedio en los mejores escenarios. 
+En este escenario, a diferencia del anterior, se logró incrementar la cantidad de archivos procesados por minuto llegando a 415 archivos/minuto convertidos por los worker.
 
-Sin embargo, el proceso de conversión dentro de las instancias se convirtió en un impedimento para seguir escalando, dado que era terminado en medio del procesamiento, dejando así archivos sin convertir.
-
-Las consideraciones y análisis de este comportamiento se encuentra en los apartados finales de este documento.
+Sin embargo, aunque en el tiempo desde que el archivo era cargado al Cloud Storage hasta el tiempo en que era convertido no superó los 40 segundos en su máximo, no continuamos aumentando el número de requests por el tiempo que agregaba el API en la respuesta total.
 
 <img width="606" alt="image" src="https://user-images.githubusercontent.com/98893623/205521218-fed142ac-ce4d-474c-99fb-aeef704f7084.png">
 <img width="649" alt="image" src="https://user-images.githubusercontent.com/98893623/205521933-d55fee2d-e556-40c7-9016-2d830f6985c8.png">
