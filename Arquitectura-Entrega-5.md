@@ -4,8 +4,7 @@ La aplicación de conversión de formato de archivos de audio esta conformada po
 
 Para procesar la tarea de conversión, el componente ```Audio Converter (Worker)```, el cual funciona como un suscriber del tópico donde el API publica los mensajes de tareas, ejecuta los siguientes pasos: decodifica el mensaje, descarga el archivo del bucket, procesa el nuevo formato del archivo de audio utilizando la librería ```ffmpeg```, carga el archivo procesado al bucket y actualiza la fecha de procesamiento y el estado de la tarea en base de datos a ```processed```.
 
-![entrega5-despliegue-PaaS-v1 1 drawio](https://user-images.githubusercontent.com/98719877/205494389-0dec7671-1f32-4dd4-b15d-edc6784a7926.png)
-
+![entrega5-despliegue-PaaS-v1 1 drawio](https://user-images.githubusercontent.com/98719877/205494918-f626aaf0-c871-4c7e-bb0e-700b664bd792.png)
 
 A continuación se relaciona la estrategia de despliegue de los componentes de la aplicación en los diferentes servicios GCP:
 
@@ -24,7 +23,4 @@ A continuación se relaciona la estrategia de despliegue de los componentes de l
 
 ### Diagrama de componentes
 
-![image](https://user-images.githubusercontent.com/98719877/204044983-043cd33a-dceb-4cd0-95fd-da7889e105d1.png)
-
 ![image](https://user-images.githubusercontent.com/98719877/205494737-ea9890db-5004-46cc-86fe-c08ab71a2b89.png)
-
