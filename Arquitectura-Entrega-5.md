@@ -11,11 +11,11 @@ A continuación se relaciona la estrategia de despliegue de los componentes de l
 | Servicio       | Nombre       | Descripción | 
 |----------------|--------------|-------------|
 | Cloud Run      | web-server   | Despliega el API REST para recibir los request de las tareas de conversión. |
-| Cloud Run      | worker       | Despliega el proceso de conversión de archivos de audio, ajustado como un endpoint y estrategia pub/sub push. |
-| Cloud SQL      | converter-db |servicio de base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión |
-| Cloud Storage  | format-converter-4204-bucket | servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker |
-| Cloud Pub/Sub  | audio-task   | servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber) |
-| Compute Engine | jmeter       | Despliega JMeter para ejecutar las pruebas de carga/estrés dentro del ambiente de GCP y evitar latencias de internet |
+| Cloud Run      | worker       | Despliega el proceso de conversión de archivos de audio, ajustado como un endpoint con estrategia de entrega de mensajes Pub/Sub Push, es decir, ahora es la cola quien entrega los mensajes de las tareas de conversión. |
+| Cloud SQL      | converter-db | Servicio de base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión |
+| Cloud Storage  | format-converter-4204-bucket | Servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker |
+| Cloud Pub/Sub  | audio-task   | Servicio de mensajería asíncrona de tareas de conversión entre las instancias web-server y worker |
+| Compute Engine | jmeter       | Despliega JMeter para ejecutar las pruebas de carga/estrés dentro del ambiente de GCP 
 
 ### Modelo de clases
 
