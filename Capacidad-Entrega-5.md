@@ -25,7 +25,7 @@ Con respecto a la utilización de la memoria, esta permanece estable por debajo 
 
 ## Escenario 2 - Resultados de las pruebas
 
-En este escenario, a diferencia del anterior, tuvimos mejoras ya que se logró incrementar la cantidad de archivos procesados por minuto llegando a 415 archivos/minuto convertidos por los worker.
+En este escenario, a diferencia del anterior, tuvimos mejoras ya que se logró incrementar la cantidad de archivos procesados por minuto llegando. En este la comparación con la entrega anterior se dificulta por el tiempo agregado por el API al cargar los archivos y agregar la tarea de conversión.
 
 Sin embargo, aunque el tiempo desde que el archivo era cargado al Cloud Storage hasta el momento en que era convertido no superó los 40 segundos en su máximo, no continuamos aumentando el número de requests por el tiempo que agregaba el API en la respuesta total, que en varios casos superaba los 3 minutos de respuesta por requests en promedio.
 
