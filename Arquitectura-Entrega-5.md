@@ -4,14 +4,15 @@ La aplicación de conversión de formato de archivos de audio esta conformada po
 
 Para procesar la tarea de conversión, el componente ```Audio Converter (Worker)```, el cual funciona como un suscriber del tópico donde el API publica los mensajes de tareas, ejecuta los siguientes pasos: decodifica el mensaje, descarga el archivo del bucket, procesa el nuevo formato del archivo de audio utilizando la librería ```ffmpeg```, carga el archivo procesado al bucket y actualiza la fecha de procesamiento y el estado de la tarea en base de datos a ```processed```.
 
-![entrega5-despliegue-PaaS-v1 0 drawio](https://user-images.githubusercontent.com/98719877/204030859-fc514f5b-6446-4245-8397-3e6a70a55688.png)
+![entrega5-despliegue-PaaS-v1 1 drawio](https://user-images.githubusercontent.com/98719877/205494389-0dec7671-1f32-4dd4-b15d-edc6784a7926.png)
+
 
 A continuación se relaciona la estrategia de despliegue de los componentes de la aplicación en los diferentes servicios GCP:
 
 | Servicio       | Nombre       | Descripción | 
 |----------------|--------------|-------------|
-| App Engine     | web-server   | Despliega el API REST para recibir los request de las tareas de conversión. |
-| App Engine     | worker       | Despliega el proceso de conversión de archivos de audio. |
+| Cloud Run      | web-server   | Despliega el API REST para recibir los request de las tareas de conversión. |
+| Cloud Run      | worker       | Despliega el proceso de conversión de archivos de audio, ajustado como un endpoint y estrategia pub/sub push. |
 | Cloud SQL      | converter-db |servicio de base de datos PostgreSQL para el almacenamiento estructurado de usuarios y tareas de conversión |
 | Cloud Storage  | format-converter-4204-bucket | servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker |
 | Cloud Pub/Sub  | audio-task   | servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber) |
