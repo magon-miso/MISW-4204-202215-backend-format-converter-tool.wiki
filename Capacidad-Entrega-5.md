@@ -76,15 +76,15 @@ imagen escenario-2:
 
 Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el equipo identifica los siguientes puntos que pueden ser claves para cumplir esta meta y deberían ser evaluados en futuras implementaciones:
 
-* Utilizar instancias compute-optimized para el worker.
+* Realizar pruebas de configuración de los framework con los que se elaboró la aplicación, con el fin de identificar la configuración más óptima.
 
-* Utilizar sistemas operativos livianos como Alpine permitirían tener contenedores mas eficientes y rápidos de iniciar.
+* Revisar detalladamente la documentación de Cloud Run, buscando identificar posibles defectos en la creación de las instancias. Esto principalmente porque creemos que la demora en la respuesta del API se debe a una mala configuración.
 
-* Implementar el health-check del grupo de instancias administradas del worker.
+* Medir de manera precisa los límites de una instancia de la aplicación, con el fin de identificar el número de instancias que atenderán los usuarios esperados
 
-* Aumentar el límite máximo del grupo de instancias administradas tanto para el web-server como para el worker.
+* Optimizar el tiempo promedio del request, separando a una tarea asíncrona la carga del archivo original en Cloud Storage, y una vez esté cargado se envíe el mensaje a la cola para ser procesado por el(los) worker(s).
 
-* Optimizar el tiempo promedio del request separando a una tarea asincrona la carga del archivo original en Cloud Storage y una vez esté cargado se envíe el mensaje a la cola para ser procesado por el(los) worker(s).
+* Probar otras tecnologías para la creación del web server, puede que haya mejores opciones en lenguajes de programación, frameworks y sistemas operativos.
 
 
 ## Limitaciones del despliegue
