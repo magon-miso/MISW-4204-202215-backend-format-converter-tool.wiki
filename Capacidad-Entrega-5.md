@@ -57,20 +57,15 @@ No se evidencia ningún impacto en la CPU con los niveles de carga de las prueba
 
 ## Comparación de los resultados
 
-Al ejecutar las pruebas de carga de esta última entrega, se evidencia que al desplegar el web-server en Cloud Run, el tiempo promedio de respuesta aumentó considerablementedesde el inicio de las pruebas (60 requests por minuto), lo que nos obligó descender de nuestra escala de pruebas tradicional.
+Al ejecutar las pruebas de carga de esta última entrega, se evidencia que al desplegar el web-server en Cloud Run, el tiempo promedio de respuesta aumentó considerablemente desde el inicio de las pruebas (60 requests por minuto), lo que nos obligó a descender de nuestra escala de pruebas tradicional a 45 RPM, 30 RPM y 15 RPM sin lograr la métrica objetivo de 1500 ms respuesta promedio.
+
+Para tratar de mitigar esta perdida de performance, el equipo ejecutó las siguientes estrategias sin obtener el resultado esperado:
+
+* Afinamiento de los workers y threads de gunicorn en Dockerfile (1/2, 2/2, 5/2).
+
+* Ajuste del SO del container en Dockerfile (3.10-slim, 3.11-slim-bullseye, 3.11-slim-buster) 
 
 ![image](https://user-images.githubusercontent.com/98719877/205520870-cfa4ca84-642e-433d-af0f-0ab3d84b8ccc.png)
-
-Consideramos que lo anterior puede estar relacionado a las siguientes causas:
-
-* Configuración del grupo de instancias administradas del web server en alta disponibilidad.
-
-* Cambio del broker Redis en una instancia de Compute Engine al servicio de mensajería asíncrona autoadministrado de GCP (Pub/Sub).
-
-* Implementación en el worker de la función asíncrona para el procesamiento del mensaje por parte del suscriber del tópico Pub/Sub, brindando capacidad de procesamiento en paralelo.
-
-* No se logró implementar un health-check para el grupo de instancias administradas del worker, de tal manera que cuando el proceso python se detenía abruptamente por el desbordamiento de mensajes, nunca se reemplazaron las instancias unhealth.
-
 
 ## Consideraciones necesarias para escalar las aplicaciones para que soporte miles de usuarios
 
