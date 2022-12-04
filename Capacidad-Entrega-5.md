@@ -56,13 +56,19 @@ No se evidencia ningún impacto en la CPU con los niveles de carga de las prueba
 
 ## Comparación de los resultados
 
-Al ejecutar las pruebas de carga de esta última entrega, se evidencia que al desplegar el web-server en Cloud Run, el tiempo promedio de respuesta aumentó considerablemente desde el inicio de las pruebas (60 requests por minuto), lo que nos obligó a descender de nuestra escala de pruebas tradicional a 45 RPM, 30 RPM y 15 RPM sin lograr la métrica objetivo de 1500 ms respuesta promedio.
+Al ejecutar las pruebas de carga de esta última entrega, se evidencia que al desplegar el web-server en Cloud Run, el tiempo promedio de respuesta aumentó considerablemente desde el inicio de las pruebas (60 requests por minuto), lo que nos obligó a descender de nuestra escala de pruebas tradicional a 45 RPM, 30 RPM y 15 RPM sin lograr la métrica objetivo de 1500 ms respuesta promedio. De acuerdo a lo anterior, pasamos de 420 RPM atendidos por debajo de los 1500 ms a 0 RPM.
 
-Para tratar de mitigar esta perdida de performance, el equipo ejecutó las siguientes estrategias sin obtener el resultado esperado:
+Para tratar de mitigar esta importante pérdida de performance, el equipo ejecutó las siguientes estrategias sin obtener el resultado esperado:
 
 * Afinamiento de los workers y threads de gunicorn en Dockerfile (1/2, 2/2, 5/2).
 
 * Ajuste del SO del container en Dockerfile (3.10-slim, 3.11-slim-bullseye, 3.11-slim-buster) 
+
+* Se ajustó el servicio Cloud Run del web-converter para que la CPU siempre estuviese aprovisionada (CPU is always allocated)
+
+El equipo considera que esta pérdida de performance puede estar relacionada con el balanceador de carga automático de Cloud Run o algún tema de configuración del servicio web-converter.
+
+imagen escenario-2: 
 
 ![image](https://user-images.githubusercontent.com/98719877/205520870-cfa4ca84-642e-433d-af0f-0ab3d84b8ccc.png)
 
@@ -88,4 +94,3 @@ A continuación las limitaciones evidenciadas por el equipo y que son aspectos a
 * Dificultad en el despliegue utilizando App Engine, por lo que se hizo necesario desplegar en Cloud Run.
 
 * Dificultad en el funcionamiento del web-server en Cloud Run, probablemente relacionado con el load balancing automático o generado por algún tema de configuración.
-
