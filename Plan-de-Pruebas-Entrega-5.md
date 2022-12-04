@@ -96,11 +96,13 @@ Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset
 
 ![image](https://user-images.githubusercontent.com/98719877/204052943-02620e38-5c8d-4318-96a5-1da11e815764.png)
 
-* **Cloud Pub/Sub:** servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber). El worker ajusta su estrategia de mensajes Pub/Sub de Pull a Push, es decir, ahora es el tópico quien entrega los mensajes al worker y este los recibe para su procesamiento a través de un endpoint expuexto para tal propósito
+* **Cloud Pub/Sub:** servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber). El worker ajusta su estrategia de entrega de mensajes Pub/Sub de Pull a Push, es decir, ahora es el tópico quien entrega los mensajes al worker y este los recibe para su procesamiento a través de un endpoint expuesto para tal propósito
 
 ![image](https://user-images.githubusercontent.com/98719877/204053140-53399d1c-fcc8-4bef-9357-76a2bb543d9b.png)
 
 ![image](https://user-images.githubusercontent.com/98719877/205495728-d07b142a-1d31-4ad9-bc4d-d7a6b781c2e3.png)
+
+![image](https://user-images.githubusercontent.com/98719877/205495856-b2b6f89a-a623-47f8-aabd-7805457be06a.png)
 
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
 
