@@ -84,7 +84,7 @@ Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset
 
 * **web-server:**  API REST implementada en Flask y desplegada sobre Clud Run de GCP. Se ejecuta sobre Gunicorn configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes.
 
-![image](https://user-images.githubusercontent.com/98719877/205495352-c7c89b23-b2d9-4a64-9b5b-dde9b687b7b0.png)
+![image](https://user-images.githubusercontent.com/98719877/205505229-ee9bba36-adff-4ca1-9d00-a50ec7b87ba9.png)
 
 * **worker:** Componente de conversión de archivos de audio implementado en Python y desplegado sobre Clud Run de GCP. Se ajustó el componente para ejecutar el proceso en un endpoint y recibir los mensajes de Pub/Sub con una estrategia Push. Se ejecuta sobre Gunicorn configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes.
 
