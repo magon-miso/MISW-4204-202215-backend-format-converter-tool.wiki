@@ -6,12 +6,10 @@ En cada prueba realizada iniciamos en 60 requests por minuto, sin embargo inmedi
 
 Respecto a las pruebas anteriores observamos una mejora importante en la cantidad máxima de requests por minuto antes de llegar a los 1500 ms, que es analizada en el apartado final del documento. Así mismo se presentó un porcentaje de error inferior, con errores solo en 2 iteraciones.
 
+<img width="512" alt="image" src="https://user-images.githubusercontent.com/98893623/205521114-890648e7-6930-4b6a-8cc0-39a16616c42a.png">
 
-<img width="515" alt="image" src="https://user-images.githubusercontent.com/98893623/203196032-01da3f3d-7d01-46b8-a93b-ce5782986890.png">
+<img width="662" alt="image" src="https://user-images.githubusercontent.com/98893623/205521164-692ccdeb-bd31-4263-9c02-635d4330087d.png">
 
-<img width="495" alt="image" src="https://user-images.githubusercontent.com/98893623/203195882-609522f6-516b-4057-9592-34f29cc602b9.png">
-
-<img width="497" alt="image" src="https://user-images.githubusercontent.com/98893623/203195939-7f7ecfd5-1a23-4b76-9660-9f863df3abd3.png">
 
 
 ## Escenario 1 - Monitoreo Recursos
