@@ -6,6 +6,8 @@ En cada prueba realizada iniciamos en 60 requests por minuto, sin embargo inmedi
 
 Sin embargo, aún enviando una sola solicitud se superaban los 1500ms de respuesta. Más detalles de este comportamiento se detallan en los apartados siguientes.
 
+Para el escenario 1, evidenciamos que la mejor configuración usando servicios de GCP la alcanzamos en la entrega 4, utilizando MIGs de Compute Engine para desplegar el API.
+
 <img width="512" alt="image" src="https://user-images.githubusercontent.com/98893623/205521114-890648e7-6930-4b6a-8cc0-39a16616c42a.png">
 
 <img width="662" alt="image" src="https://user-images.githubusercontent.com/98893623/205521164-692ccdeb-bd31-4263-9c02-635d4330087d.png">
