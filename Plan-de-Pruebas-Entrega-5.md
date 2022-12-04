@@ -15,7 +15,7 @@ La aplicación permite a los usuarios registrarse, hacer login (autenticarse par
 Específicamente se probará el desempeño de la aplicación en:
 
 1. El endpoint tipo POST: permite cargar archivos para su conversión y crear tareas en el backend que ejecutan asincrónamente el proceso de conversión. Se inicia con una carga de 60 peticiones en un periodo de tiempo de 1 minuto, controlando que el tiempo de respuesta promedio no supere los 1500 ms, aumentando la carga progresivamente en 60 RPM hasta superar el tiempo promedio de 1500ms.
-2. El componente de conversión de archivos: caso se medirá la cantidad promedio de archivos convertidos por minuto, sin que el inicio de la conversión de un archivo supere 10 minutos desde el momento que se recibe la petición. También se inicia con 60 archivos enviados para procesamiento por minuto y se aumentará la carga gradualmente en 60 RPM hasta superar los 10 minutos de procesamiento.
+2. El componente de conversión de archivos: para este caso se medirá la cantidad promedio de archivos convertidos por minuto, sin que el inicio de la conversión de un archivo supere 10 minutos desde el momento que se recibe la petición. También se inicia con 60 archivos enviados para procesamiento por minuto y se aumentará la carga gradualmente en 60 RPM hasta superar los 10 minutos de procesamiento.
 
 Por cada escenario se hicieron pruebas con por lo menos 5 cargas diferentes (en rampa), por cada una de estas pruebas se hicieron 3 iteraciones para mejorar la confiabilidad de los resultados (Ver las tablas de iteraciones en el [Análisis de Capacidad](https://github.com/magon-miso/MISW-4204-202215-backend-format-converter-tool/wiki/Capacidad-Entrega-4)).
 
@@ -30,13 +30,13 @@ Se escogen estas métricas porque se alinean con lo que puede ser una experienci
 
 Los componente _web-server_ y _worker_ se despliegan en servicios App Engine de GCP, configurando los recursos en el respectivo archivo yaml, mientras que jmeter se despliega en una instancia de compute engine:
 
-| Componente | Servicio   | CPU | RAM | Disk | Zone       |
-|------------|------------|-----|-----|------|------------|
-| web-server | App Engine | 2   | 2G  | 10G  | us-west4-b |
-| worker     | App Engine | 2   | 2G  | 10G  | us-west4-b |
-| jmeter     | Compute Engine | i5-10400 | 32G | 1T | us-west4-b |
+| Componente | Servicio       | CPU      | RAM | Disk | Zone       |
+|------------|----------------|----------|-----|------|------------|
+| web-server | Clud Run       | 2        | 2G  | 10G  | us-west4-b |
+| worker     | Clud Run       | 2        | 2G  | 10G  | us-west4-b |
+| jmeter     | Compute Engine | i5-10400 | 32G | 1T   | us-west4-b |
 
-Escenarios de prueba 
+Escenarios de Prueba 
 
 | Escenario | Acción                      | Criterio                    | Medida |
 |-----------|-----------------------------|-----------------------------|--------|
@@ -82,11 +82,11 @@ Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset
 
 ### Configuración del sistema
 
-* **web-server:**  API REST implementada en Flask y desplegada sobre App Engine de GCP. Se ejecuta sobre Gunicorn configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes.
+* **web-server:**  API REST implementada en Flask y desplegada sobre Clud Run de GCP. Se ejecuta sobre Gunicorn configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes.
 
-* **worker:** Componente de conversión de archivos de audio implementado en Python y desplegado sobre App Engine de GCP. 
+* **worker:** Componente de conversión de archivos de audio implementado en Python y desplegado sobre Clud Run de GCP. Se ajustó el componente para ejecutar el proceso en un endpoint y recibir los mensajes de Pub/Sub con una estrategia Push. Se ejecuta sobre Gunicorn configurado con 2 hilos y 5 workers, para un total de 10 requests concurrentes.
 
-* **Cloud Storage :** servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker, ubicado en la región las Vegas.
+* **Cloud Storage :** servicio de almacenamiento de los archivos de audio para su respectiva carga y descarga desde las instancias web y worker, ubicado en la región las Vegas. 
 
 ![image](https://user-images.githubusercontent.com/98719877/204052789-14847831-2b2b-4ab7-9439-e418bed98308.png)
 
@@ -126,8 +126,6 @@ Para el análisis de los resultados se tienen establecidas las siguientes métri
 
 * Potencial latencia introducida por transferencia de archivos entre disco local/bucket - bucket/disco local/bucket y/o la base de datos postgresql en modo development.
 
-* Dificultad para integrar con Cloud Storage de Google
+* Dificultad para desplegar y/o configurar sobre los servicios App Engine / Cloud Run de GCP.
 
-* Dificultad para implementar un health-check para la instancia worker, ya que no contiene un servidor web que nos exponga el estado de la VM.
-
-* El desconocimiento del servicio de mensajería Pub/Sub puede llevar al equipo a una mala configuración e impacto negativo en el funcionamiento.
+* La falta de experiencia del servicio de mensajería Pub/Sub puede llevar al equipo a una mala configuración e impacto negativo en el funcionamiento.
