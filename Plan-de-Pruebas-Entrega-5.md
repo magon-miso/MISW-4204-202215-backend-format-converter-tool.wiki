@@ -96,11 +96,11 @@ Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset
 
 ![image](https://user-images.githubusercontent.com/98719877/204052943-02620e38-5c8d-4318-96a5-1da11e815764.png)
 
-* **Cloud Pub/Sub:** servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber).
+* **Cloud Pub/Sub:** servicio de mensajería asíncrona de tareas de conversión entre las instancias web (publisher) y worker (suscriber). El worker ajusta su estrategia de mensajes Pub/Sub de Pull a Push, es decir, ahora es el tópico quien entrega los mensajes al worker y este los recibe para su procesamiento a través de un endpoint expuexto para tal propósito
 
 ![image](https://user-images.githubusercontent.com/98719877/204053140-53399d1c-fcc8-4bef-9357-76a2bb543d9b.png)
 
-![image](https://user-images.githubusercontent.com/98719877/204053179-43808696-2fe8-4b57-b572-bc2b7c5f9827.png)
+![image](https://user-images.githubusercontent.com/98719877/205495508-b550ffbe-1511-4bcd-8c4a-a776609e2450.png)
 
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
 
@@ -124,10 +124,10 @@ Para el análisis de los resultados se tienen establecidas las siguientes métri
 
 ### Riesgos
 
-* La variabilidad en el tamaño de los archivos utilizados puede representar un riesgo en la consistencia de los resultados obtenidos, sin embargo consideramos importante tener en cuenta la variabilidad de los datos.
+* Dificultad para desplegar y/o configurar sobre los servicios App Engine / Cloud Run de GCP.
+
+* La falta de experiencia del servicio de mensajería Pub/Sub puede llevar a una mala configuración e impacto negativo en el funcionamiento.
 
 * Potencial latencia introducida por transferencia de archivos entre disco local/bucket - bucket/disco local/bucket y/o la base de datos postgresql en modo development.
 
-* Dificultad para desplegar y/o configurar sobre los servicios App Engine / Cloud Run de GCP.
-
-* La falta de experiencia del servicio de mensajería Pub/Sub puede llevar al equipo a una mala configuración e impacto negativo en el funcionamiento.
+* La variabilidad en el tamaño de los archivos utilizados puede representar un riesgo en la consistencia de los resultados obtenidos, sin embargo consideramos importante tener en cuenta esta variabilidad de los datos.
