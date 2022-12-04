@@ -29,9 +29,8 @@ Sin embargo, el proceso de conversión dentro de las instancias se convirtió en
 
 Las consideraciones y análisis de este comportamiento se encuentra en los apartados finales de este documento.
 
-<img width="610" alt="image" src="https://user-images.githubusercontent.com/98893623/203196642-45e437a6-3d8b-4637-8a5e-ff97a75e88fd.png">
-<img width="740" alt="image" src="https://user-images.githubusercontent.com/98893623/203196878-41fcbc55-a566-41cf-a947-69b4ffa6bb26.png">
-<img width="592" alt="image" src="https://user-images.githubusercontent.com/98893623/203197571-03fa9e83-e618-4512-b81a-76c1d3cce7a0.png">
+<img width="606" alt="image" src="https://user-images.githubusercontent.com/98893623/205521218-fed142ac-ce4d-474c-99fb-aeef704f7084.png">
+<img width="649" alt="image" src="https://user-images.githubusercontent.com/98893623/205521270-ba123c62-867b-4fa5-9fd0-f9c1cd48159f.png">
 
 
 ## Escenario 2 - Monitoreo Recursos
