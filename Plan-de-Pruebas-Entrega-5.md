@@ -100,7 +100,7 @@ Los datos de la prueba estan compuestos por 30 canciones definidas en un dataset
 
 ![image](https://user-images.githubusercontent.com/98719877/204053140-53399d1c-fcc8-4bef-9357-76a2bb543d9b.png)
 
-![image](https://user-images.githubusercontent.com/98719877/205495508-b550ffbe-1511-4bcd-8c4a-a776609e2450.png)
+![image](https://user-images.githubusercontent.com/98719877/205495728-d07b142a-1d31-4ad9-bc4d-d7a6b781c2e3.png)
 
 * **tester:** Contiene la instancia de JMeter que ejecuta las pruebas de carga/estrés.
 
