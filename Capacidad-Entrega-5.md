@@ -60,7 +60,9 @@ No se evidencia ningún impacto en la CPU con los niveles de carga de las prueba
 
 ## Comparación de los resultados
 
-Al validar las pruebas de carga de la cuarta entrega se evidencia que al implementar Cloud Pub/Sub en conjunto con auto scaling del backend con grupo de instancias administrado en GCP, los requests por minuto procesados en menos de 1500 ms aumentaron aproximadamente de 120 RPM a 420 RPM y la cantidad de archivos procesados antes de 10 min aumentaron de 16 a un promedio de 74. Sobre esto último es importante mencionar que se alcanzó a superar la métrica de los 10 minutos, solo se llegó hasta 3:32 min, debido a que el worker no tiene la capacidad de procesar una mayor cantidad de mensajes de la cola Pub/Sub, lo que causaba que el proceso python terminase abruptamente.
+Al ejecutar las pruebas de carga de esta última entrega, se evidencia que al desplegar el web-server en Cloud Run, el tiempo promedio de respuesta aumentó considerablementedesde el inicio de las pruebas (60 requests por minuto), lo que nos obligó descender de nuestra escala de pruebas tradicional.
+
+![image](https://user-images.githubusercontent.com/98719877/205520870-cfa4ca84-642e-433d-af0f-0ab3d84b8ccc.png)
 
 Consideramos que lo anterior puede estar relacionado a las siguientes causas:
 
