@@ -70,6 +70,8 @@ Para tratar de mitigar esta importante pérdida de performance, el equipo ejecut
 
 El equipo considera que esta pérdida de performance puede estar relacionada con el balanceador de carga automático de Cloud Run o algún tema de configuración del servicio web-converter.
 
+En el segundo escenario se evidenció una mejora en los tiempos de procesamiento. Pero, se cree esta aplicación no estaba usando todas sus capacidades ya que había un retraso en la llegada de las peticiones por el mal funcionamiento del web converter, por esta razón no fue posible determinar con exactitud la mejora en el procesamiento de archivos. 
+
 imagen escenario-2: 
 
 ![image](https://user-images.githubusercontent.com/98719877/205520870-cfa4ca84-642e-433d-af0f-0ab3d84b8ccc.png)
