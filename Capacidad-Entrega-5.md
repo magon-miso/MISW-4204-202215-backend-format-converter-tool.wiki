@@ -2,9 +2,7 @@
 
 Para cada prueba realizamos 3 iteraciones con el fin de tener datos que tengan una mayor validez, como se observa en la tabla de resultados de iteración por prueba.
 
-En cada prueba realizada iniciamos en 60 requests por minuto, sin embargo inmediatamente observamos que el promedio de respuesta superaba de manera importante la métrica de 1500 ms, por lo que tomamos la decisión de ir decreciendo en 15 requests por minuto para tratar de encontrar la cantidad de requests con los cuales se cumpliera el tiempo de respuesta esperado.
-
-Sin embargo, aún enviando una sola solicitud se superaban los 1500ms de respuesta. Más detalles de este comportamiento se detallan en los apartados siguientes.
+En cada prueba realizada iniciamos en 60 requests por minuto, sin embargo inmediatamente observamos que el promedio de respuesta superaba de manera importante la métrica de 1500 ms, por lo que tomamos la decisión de ir decreciendo en 15 requests por minuto para tratar de encontrar la cantidad de requests con los cuales se cumpliera el tiempo de respuesta esperado. Sin embargo, aún enviando una sola solicitud se superaban los 1500ms de respuesta.
 
 Para el escenario 1, evidenciamos que la mejor configuración usando servicios de GCP la alcanzamos en la entrega 4, utilizando MIGs de Compute Engine para desplegar el API.
 
@@ -25,7 +23,7 @@ Con respecto a la utilización de la memoria, esta permanece estable por debajo 
 
 ## Escenario 2 - Resultados de las pruebas
 
-En este escenario, a diferencia del anterior, tuvimos mejoras ya que se logró incrementar la cantidad de archivos procesados por minuto llegando. En este la comparación con la entrega anterior se dificulta por el tiempo agregado por el API al cargar los archivos y agregar la tarea de conversión.
+En este escenario, a diferencia del anterior, tuvimos mejoras ya que se logró incrementar la cantidad de archivos procesados por minuto. En este la comparación con la entrega anterior se dificulta por el tiempo agregado por el API al cargar los archivos y agregar la tarea de conversión.
 
 Sin embargo, aunque el tiempo desde que el archivo era cargado al Cloud Storage hasta el momento en que era convertido no superó los 40 segundos en su máximo, no continuamos aumentando el número de requests por el tiempo que agregaba el API en la respuesta total, que en varios casos superaba los 3 minutos de respuesta por requests en promedio.
 
