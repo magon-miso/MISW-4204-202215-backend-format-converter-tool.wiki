@@ -72,10 +72,6 @@ El equipo considera que esta pérdida de performance puede estar relacionada con
 
 En el segundo escenario se evidenció una mejora en los tiempos de procesamiento. Pero, se cree esta aplicación no estaba usando todas sus capacidades ya que había un retraso en la llegada de las peticiones por el mal funcionamiento del web converter, por esta razón no fue posible determinar con exactitud la mejora en el procesamiento de archivos. 
 
-imagen escenario-2: 
-
-![image](https://user-images.githubusercontent.com/98719877/205520870-cfa4ca84-642e-433d-af0f-0ab3d84b8ccc.png)
-
 ## Consideraciones necesarias para escalar las aplicaciones para que soporte miles de usuarios
 
 Con el objetivo de que la aplicación soporte una gran cantidad de usuarios, el equipo identifica los siguientes puntos que pueden ser claves para cumplir esta meta y deberían ser evaluados en futuras implementaciones:
