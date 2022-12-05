@@ -70,7 +70,7 @@ Para tratar de mitigar esta importante pérdida de performance, el equipo ejecut
 
 El equipo considera que esta pérdida de performance puede estar relacionada con el balanceador de carga automático de Cloud Run o algún tema de configuración del servicio web-converter.
 
-En el segundo escenario se evidenció una mejora en los tiempos de procesamiento. Pero, se cree esta aplicación no estaba usando todas sus capacidades ya que había un retraso en la llegada de las peticiones por el mal funcionamiento del web converter, por esta razón no fue posible determinar con exactitud la mejora en el procesamiento de archivos. 
+En el segundo escenario se evidenció una mejora en los tiempos de procesamiento, sin embargo, consideramos que esta aplicación no estaba usando todas sus capacidades dedo el delay en la llegada de las peticiones por el mal funcionamiento del web converter, por esta razón no es posible determinar con exactitud la mejora en la cantida de archivos procesados, a pesar que se evidenció que los ajustes de la estrategia de entrega de mensajes Pub/Sub (de pull a push) y la implementación del worker como un endpoint para procesar los mensajes de la cola, generaron un importante impacto en el performance de las tareas de conversión.
 
 ## Consideraciones necesarias para escalar las aplicaciones para que soporte miles de usuarios
 
