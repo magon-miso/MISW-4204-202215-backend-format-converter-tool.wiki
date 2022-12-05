@@ -29,7 +29,7 @@ En este escenario, a diferencia del anterior, tuvimos mejoras ya que se logró i
 
 Sin embargo, aunque el tiempo desde que el archivo era cargado al Cloud Storage hasta el momento en que era convertido no superó los 40 segundos en su máximo, no continuamos aumentando el número de requests por el tiempo que agregaba el API en la respuesta total, que en varios casos superaba los 3 minutos de respuesta por requests en promedio.
 
-<img width="606" alt="image" src="https://user-images.githubusercontent.com/98893623/205523668-8db46686-9194-484b-9b6e-015b1927492c.png">
+<img width="606" alt="image" src="https://user-images.githubusercontent.com/98893623/205524034-363a3b13-1f09-473d-8204-7acb568399bf.png">
 
 <img width="548" alt="image" src="https://user-images.githubusercontent.com/98893623/205523605-fb7fe7d9-b98c-4a19-a890-a43dc4cd7382.png">
 
